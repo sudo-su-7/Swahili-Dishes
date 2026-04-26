@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="modern-coastal">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Checkout — Swahili Dishes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/theme.css"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--color-bg);color:var(--color-text-primary);font-family:var(--font-body);}
+    .nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:var(--nav-blur);border-bottom:1px solid var(--color-border);height:64px;display:flex;align-items:center;padding:0 40px;justify-content:space-between;}
+    .nav-logo{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--color-primary);text-decoration:none;}
+    .main{max-width:1100px;margin:0 auto;padding:48px 24px;display:grid;grid-template-columns:1fr 400px;gap:32px;align-items:start;}
+    @media(max-width:900px){.main{grid-template-columns:1fr;}}
+    .section-card{background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:20px;padding:28px;margin-bottom:20px;}
+    .section-title{font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+    .step-badge{width:28px;height:28px;border-radius:50%;background:var(--btn-primary-bg);color:var(--btn-primary-text);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .form-group{margin-bottom:16px;}
+    .form-label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--color-text-primary);}
+    .form-input{width:100%;padding:12px 16px;border:1.5px solid var(--color-border);border-radius:12px;background:var(--color-bg);color:var(--color-text-primary);font-family:var(--font-body);font-size:14px;outline:none;transition:all 150ms;}
+    .form-input:focus{border-color:var(--color-primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--color-primary) 12%,transparent);}
+    .row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .form-hint{font-size:12px;color:var(--color-text-muted);margin-top:4px;}
+    /* Payment methods */
+    .pm-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;}
+    .pm-btn{padding:14px 10px;border:1.5px solid var(--color-border);border-radius:14px;background:var(--color-bg);cursor:pointer;text-align:center;transition:all 200ms;font-family:var(--font-body);}
+    .pm-btn:hover{border-color:var(--color-primary);}
+    .pm-btn.selected{border-color:var(--color-primary);background:color-mix(in srgb,var(--color-primary) 8%,var(--color-bg));box-shadow:0 0 0 4px color-mix(in srgb,var(--color-primary) 12%,transparent);}
+    .pm-icon{font-size:24px;display:block;margin-bottom:6px;}
+    .pm-label{font-size:12px;font-weight:600;color:var(--color-text-primary);}
+    /* Loyalty points */
+    .points-bar{background:var(--color-bg-subtle);border:1px solid var(--color-border);border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+    .toggle-switch{position:relative;width:44px;height:24px;flex-shrink:0;}
+    .toggle-switch input{opacity:0;width:0;height:0;}
+    .toggle-slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:var(--color-border);border-radius:999px;transition:0.3s;}
+    .toggle-slider:before{content:'';position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:0.3s;}
+    input:checked+.toggle-slider{background:var(--color-primary);}
+    input:checked+.toggle-slider:before{transform:translateX(20px);}
+    /* Promo */
+    .promo-row{display:flex;gap:8px;}
+    .promo-input{flex:1;padding:11px 16px;border:1.5px solid var(--color-border);border-radius:12px;background:var(--color-bg);color:var(--color-text-primary);font-family:var(--font-body);font-size:13px;outline:none;transition:all 150ms;text-transform:uppercase;}
+    .promo-input:focus{border-color:var(--color-primary);}
+    /* Order summary */
+    .order-summary{position:sticky;top:80px;}
+    .summary-item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--color-border);}
+    .si-emo{width:48px;height:48px;border-radius:10px;background:var(--color-bg-muted);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+    .si-name{font-size:13px;font-weight:600;color:var(--color-text-primary);}
+    .si-qty{font-size:12px;color:var(--color-text-muted);}
+    .si-price{font-size:14px;font-weight:700;color:var(--color-primary);margin-left:auto;white-space:nowrap;}
+    .line-item{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;}
+    .line-item.total{font-family:var(--font-display);font-size:20px;font-weight:700;padding-top:12px;border-top:1px solid var(--color-border);margin-top:4px;}
+    /* M-Pesa flow */
+    .mpesa-box{background:linear-gradient(135deg,#00A86B,#007844);border-radius:16px;padding:20px;color:#fff;text-align:center;}
+    .mpesa-logo{font-size:28px;font-weight:700;margin-bottom:6px;letter-spacing:-0.5px;}
+    .mpesa-sub{font-size:13px;opacity:0.85;margin-bottom:16px;}
+    .mpesa-phone{background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.4);border-radius:10px;padding:12px 16px;color:#fff;font-family:var(--font-body);font-size:14px;width:100%;outline:none;margin-bottom:12px;}
+    .mpesa-phone::placeholder{color:rgba(255,255,255,0.6);}
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:999px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:all 350ms cubic-bezier(0.34,1.56,0.64,1);width:100%;}
+    .btn-primary{background:var(--btn-primary-bg);color:var(--btn-primary-text);box-shadow:0 4px 16px color-mix(in srgb,var(--color-primary) 35%,transparent);}
+    .btn-primary:hover{background:var(--btn-primary-hover);transform:translateY(-2px);}
+    .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+    .btn-ghost{background:transparent;color:var(--color-text-secondary);border:1.5px solid var(--color-border);}
+    /* Status overlay */
+    .status-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:none;align-items:center;justify-content:center;}
+    .status-overlay.open{display:flex;}
+    .status-modal{background:var(--color-bg-surface);border-radius:24px;padding:48px 40px;max-width:420px;width:100%;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,.25);}
+    .status-icon{font-size:64px;margin-bottom:16px;}
+    .status-title{font-family:var(--font-display);font-size:26px;font-weight:700;margin-bottom:8px;}
+    .status-sub{font-size:14px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:28px;}
+    .spinner{display:inline-block;width:24px;height:24px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .empty-cart{text-align:center;padding:80px 20px;}
+    .empty-icon{font-size:72px;margin-bottom:16px;}
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav-logo">🌊 Swahili Dishes</a>
+  <a href="/menu.html" style="font-size:13px;color:var(--color-primary);text-decoration:none;font-weight:500;">← Continue Shopping</a>
+</nav>
+
+<div class="main" id="mainContent">
+  <!-- LEFT COLUMN -->
+  <div>
+    <!-- Delivery Address -->
+    <div class="section-card">
+      <div class="section-title"><span class="step-badge">1</span>Delivery Address</div>
+      <div class="row-2">
+        <div class="form-group"><label class="form-label">Street / Building</label><input class="form-input" id="street" placeholder="e.g. Valley Arcade, Gitanga Rd" required/></div>
+        <div class="form-group"><label class="form-label">Area / Estate</label><input class="form-input" id="area" placeholder="e.g. Lavington" required/></div>
+      </div>
+      <div class="row-2">
+        <div class="form-group"><label class="form-label">City</label><input class="form-input" id="city" value="Nairobi"/></div>
+        <div class="form-group"><label class="form-label">Delivery Instructions (optional)</label><input class="form-input" id="instructions" placeholder="Gate code, floor, etc."/></div>
+      </div>
+    </div>
+
+    <!-- Payment Method -->
+    <div class="section-card">
+      <div class="section-title"><span class="step-badge">2</span>Payment Method</div>
+      <div class="pm-grid">
+        <div class="pm-btn selected" id="pm-mpesa" onclick="selectPayment('mpesa')"><span class="pm-icon">📱</span><span class="pm-label">M-Pesa</span></div>
+        <div class="pm-btn" id="pm-card" onclick="selectPayment('card')"><span class="pm-icon">💳</span><span class="pm-label">Card</span></div>
+        <div class="pm-btn" id="pm-cash" onclick="selectPayment('cash')"><span class="pm-icon">💵</span><span class="pm-label">Cash</span></div>
+      </div>
+
+      <!-- M-Pesa phone input -->
+      <div id="mpesaSection" class="mpesa-box">
+        <div class="mpesa-logo">M-PESA</div>
+        <div class="mpesa-sub">Enter your Safaricom number to receive an STK push prompt</div>
+        <input class="mpesa-phone" id="mpesaPhone" type="tel" placeholder="+254 7XX XXX XXX" value="+254"/>
+        <p style="font-size:11px;opacity:.7;">You'll receive a push notification. Enter your PIN to complete.</p>
+      </div>
+
+      <!-- Card placeholder -->
+      <div id="cardSection" style="display:none;">
+        <div class="form-group"><label class="form-label">Card Number</label><input class="form-input" placeholder="1234 5678 9012 3456" maxlength="19"/></div>
+        <div class="row-2">
+          <div class="form-group"><label class="form-label">Expiry</label><input class="form-input" placeholder="MM/YY" maxlength="5"/></div>
+          <div class="form-group"><label class="form-label">CVV</label><input class="form-input" type="password" placeholder="•••" maxlength="4"/></div>
+        </div>
+        <p class="form-hint">🔒 Card payments via Stripe (coming soon — use M-Pesa for now)</p>
+      </div>
+
+      <!-- Cash -->
+      <div id="cashSection" style="display:none;">
+        <div style="background:var(--color-bg-subtle);border-radius:12px;padding:16px;font-size:14px;color:var(--color-text-secondary);">
+          💵 Pay with cash on delivery. Our rider will have change for amounts up to KES 5,000.
+        </div>
+      </div>
+    </div>
+
+    <!-- Loyalty Points -->
+    <div class="section-card" id="loyaltyCard">
+      <div class="section-title"><span class="step-badge">3</span>Pwani Points™</div>
+      <div class="points-bar">
+        <div>
+          <div style="font-size:14px;font-weight:600;margin-bottom:2px;">You have <span id="pointsBalance" style="color:var(--color-primary);">0 points</span></div>
+          <div style="font-size:12px;color:var(--color-text-muted);">Worth KES <span id="pointsValue">0</span> off your order</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="usePointsToggle" onchange="togglePoints()"/>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <p class="form-hint" style="margin-top:8px;" id="pointsNote"></p>
+    </div>
+
+    <!-- Promo Code -->
+    <div class="section-card">
+      <div class="section-title"><span class="step-badge">4</span>Promo Code</div>
+      <div class="promo-row">
+        <input class="promo-input" id="promoInput" placeholder="ENTER CODE" maxlength="20"/>
+        <button class="btn" style="width:auto;padding:11px 20px;font-size:13px;background:var(--btn-primary-bg);color:var(--btn-primary-text);border-radius:12px;" onclick="applyPromo()">Apply</button>
+      </div>
+      <div id="promoMsg" style="margin-top:8px;font-size:13px;"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN: Order Summary -->
+  <div class="order-summary">
+    <div class="section-card">
+      <div class="section-title" style="margin-bottom:16px;">🛒 Your Order</div>
+      <div id="summaryItems"><!-- items --></div>
+      <div style="margin-top:16px;">
+        <div class="line-item"><span style="color:var(--color-text-secondary)">Subtotal</span><span id="sumSubtotal">KES 0</span></div>
+        <div class="line-item"><span style="color:var(--color-text-secondary)">Delivery</span><span id="sumDelivery">KES 150</span></div>
+        <div class="line-item" id="discountLine" style="display:none;"><span style="color:var(--color-success,#2E7D52)">Discount</span><span id="sumDiscount" style="color:var(--color-success,#2E7D52)">-KES 0</span></div>
+        <div class="line-item" id="pointsLine" style="display:none;"><span style="color:var(--color-primary)">Points Discount</span><span id="sumPoints" style="color:var(--color-primary)">-KES 0</span></div>
+        <div class="line-item total"><span>Total</span><span id="sumTotal" style="color:var(--color-primary)">KES 0</span></div>
+      </div>
+      <div style="margin-top:8px;font-size:12px;color:var(--color-text-muted);text-align:center;" id="freeDeliveryNote"></div>
+    </div>
+
+    <button class="btn btn-primary" id="placeOrderBtn" onclick="placeOrder()">
+      Place Order →
+    </button>
+    <p style="font-size:12px;color:var(--color-text-muted);text-align:center;margin-top:12px;">🔒 Your payment is secure and encrypted</p>
+  </div>
+</div>
+
+<!-- Empty cart fallback -->
+<div class="empty-cart" id="emptyCart" style="display:none;">
+  <div class="empty-icon">🛒</div>
+  <div style="font-family:var(--font-display);font-size:24px;font-weight:700;margin-bottom:8px;">Your cart is empty</div>
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:24px;">Add some coastal delights from our menu!</p>
+  <a href="/menu.html" class="btn btn-primary" style="width:auto;display:inline-flex;">Browse Menu →</a>
+</div>
+
+<!-- Status modal -->
+<div class="status-overlay" id="statusOverlay">
+  <div class="status-modal">
+    <div class="status-icon" id="statusIcon">📱</div>
+    <div class="status-title" id="statusTitle">STK Push Sent!</div>
+    <div class="status-sub" id="statusSub">Check your phone for the M-Pesa prompt and enter your PIN.</div>
+    <button class="btn btn-primary" id="statusBtn" style="width:100%;" onclick="closeStatus()">Done</button>
+  </div>
+</div>
+
+<script>
+const cart=JSON.parse(localStorage.getItem('sd_cart')||'[]');
+const user=JSON.parse(localStorage.getItem('sd_user')||'null');
+const token=localStorage.getItem('sd_token');
+
+let paymentMethod='mpesa';
+let promoDiscount=0;
+let promoCode='';
+let usePoints=false;
+let userPoints=user?.loyalty?.points||0;
+
+function fmt(n){return`KES ${Math.round(n).toLocaleString()}`;}
+
+function init(){
+  if(!cart.length){
+    document.getElementById('mainContent').style.display='none';
+    document.getElementById('emptyCart').style.display='block';
+    return;
+  }
+  renderItems();
+  updateSummary();
+  loadUserPoints();
+}
+
+function renderItems(){
+  const container=document.getElementById('summaryItems');
+  container.innerHTML=cart.map(item=>`
+    <div class="summary-item">
+      <div class="si-emo">${item.emoji}</div>
+      <div><div class="si-name">${escH(item.name)}</div><div class="si-qty">× ${item.qty}</div></div>
+      <div class="si-price">${fmt(item.price*item.qty)}</div>
+    </div>
+  `).join('');
+}
+
+function updateSummary(){
+  const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const delivery=subtotal>=1500?0:150;
+  const pointsDeduction=usePoints?Math.min(userPoints*0.5,subtotal*0.3):0; // max 30% off via points
+  const total=Math.max(0,subtotal+delivery-promoDiscount-pointsDeduction);
+
+  document.getElementById('sumSubtotal').textContent=fmt(subtotal);
+  document.getElementById('sumDelivery').textContent=delivery===0?'Free 🎉':fmt(delivery);
+  document.getElementById('sumTotal').textContent=fmt(total);
+
+  const dLine=document.getElementById('discountLine');
+  dLine.style.display=promoDiscount?'flex':'none';
+  document.getElementById('sumDiscount').textContent=`-${fmt(promoDiscount)}`;
+
+  const pLine=document.getElementById('pointsLine');
+  pLine.style.display=pointsDeduction?'flex':'none';
+  document.getElementById('sumPoints').textContent=`-${fmt(pointsDeduction)}`;
+
+  document.getElementById('freeDeliveryNote').textContent=
+    delivery===0?'🎉 Free delivery applied!'
+    :`Add ${fmt(1500-subtotal)} more for free delivery`;
+}
+
+async function loadUserPoints(){
+  if(!user||!token)return;
+  try{
+    const r=await fetch('/api/v1/users/me/loyalty',{headers:{Authorization:`Bearer ${token}`}});
+    if(r.ok){const {data}=await r.json();userPoints=data.loyalty.points;}
+  }catch{}
+  document.getElementById('pointsBalance').textContent=`${userPoints} points`;
+  document.getElementById('pointsValue').textContent=(userPoints*0.5).toFixed(0);
+  document.getElementById('pointsNote').textContent=
+    userPoints>0?`Toggle to use up to ${Math.min(userPoints,Math.floor(cart.reduce((s,i)=>s+i.price*i.qty,0)*0.3/0.5))} points on this order`:
+    'Place more orders to earn Pwani Points!';
+}
+
+function togglePoints(){
+  usePoints=document.getElementById('usePointsToggle').checked;
+  updateSummary();
+}
+
+function selectPayment(method){
+  paymentMethod=method;
+  ['mpesa','card','cash'].forEach(m=>{
+    document.getElementById(`pm-${m}`).classList.toggle('selected',m===method);
+    document.getElementById(`${m}Section`).style.display=m===method?'block':'none';
+  });
+}
+
+async function applyPromo(){
+  const code=document.getElementById('promoInput').value.trim().toUpperCase();
+  const msg=document.getElementById('promoMsg');
+  if(!code){msg.textContent='';return;}
+  if(!user||!token){msg.innerHTML='<span style="color:var(--color-error,#B83232)">Please log in to use promo codes</span>';return;}
+
+  const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  try{
+    const r=await fetch('/api/v1/promos/validate',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
+      body:JSON.stringify({code,orderTotal:subtotal}),
+    });
+    const data=await r.json();
+    if(data.success){
+      promoDiscount=data.data.discount;
+      promoCode=code;
+      msg.innerHTML=`<span style="color:var(--color-success,#2E7D52)">✓ ${escH(data.data.description||code)} — saving ${fmt(promoDiscount)}</span>`;
+      updateSummary();
+    }else{
+      msg.innerHTML=`<span style="color:var(--color-error,#B83232)">${escH(data.message)}</span>`;
+      promoDiscount=0;promoCode='';updateSummary();
+    }
+  }catch{msg.innerHTML='<span style="color:var(--color-error,#B83232)">Could not validate code</span>';}
+}
+
+async function placeOrder(){
+  const street=document.getElementById('street').value.trim();
+  const area=document.getElementById('area').value.trim();
+  const city=document.getElementById('city').value.trim()||'Nairobi';
+  const phone=document.getElementById('mpesaPhone').value.trim();
+
+  if(!street||!area){alert('Please enter your delivery address');return;}
+  if(paymentMethod==='mpesa'&&!phone.match(/^\+?254[0-9]{9}$/)){
+    alert('Please enter a valid Kenyan phone number: +254 7XX XXX XXX');return;
+  }
+  if(!user||!token){window.location='/';return;}
+
+  const btn=document.getElementById('placeOrderBtn');
+  btn.innerHTML='<span class="spinner"></span> Placing order…';
+  btn.disabled=true;
+
+  const body={
+    items:cart.map(i=>({menuItem:i.id,quantity:i.qty})),
+    deliveryAddress:{street,area,city,instructions:document.getElementById('instructions').value.trim()},
+    paymentMethod,
+    ...(paymentMethod==='mpesa'&&{mpesaPhone:phone}),
+    ...(promoCode&&{promoCode}),
+    ...(usePoints&&{loyaltyPointsToUse:userPoints}),
+    notes:'',
+  };
+
+  try{
+    const r=await fetch('/api/v1/orders',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
+      credentials:'include',
+      body:JSON.stringify(body),
+    });
+    const data=await r.json();
+    if(!data.success) throw new Error(data.message);
+
+    const orderId=data.data.order.id;
+
+    if(paymentMethod==='mpesa'){
+      // Initiate STK push
+      const pr=await fetch('/api/v1/payments/mpesa/initiate',{
+        method:'POST',
+        headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
+        body:JSON.stringify({orderId}),
+      });
+      const pd=await pr.json();
+      if(pd.success){
+        showStatus('📱','STK Push Sent!',`Check your Safaricom number (${phone}) for the M-Pesa prompt. Enter your PIN to complete payment for order ${data.data.order.orderNumber}.`,'Got it');
+        localStorage.removeItem('sd_cart');
+      } else {
+        showStatus('⚠️','STK Push Issue',pd.message||'Order placed but payment initiation had an issue. Our team will follow up.','Continue');
+      }
+    } else {
+      showStatus('✅','Order Placed!',`Your order ${data.data.order.orderNumber} is confirmed. Estimated delivery: ${data.data.order.estimatedMinutes||25} minutes.`,'View Orders');
+      localStorage.removeItem('sd_cart');
+    }
+  }catch(err){
+    showStatus('❌','Order Failed',err.message||'Something went wrong. Please try again.','Try Again');
+  }finally{
+    btn.innerHTML='Place Order →';
+    btn.disabled=false;
+  }
+}
+
+function showStatus(icon,title,sub,btnText){
+  document.getElementById('statusIcon').textContent=icon;
+  document.getElementById('statusTitle').textContent=title;
+  document.getElementById('statusSub').textContent=sub;
+  document.getElementById('statusBtn').textContent=btnText;
+  document.getElementById('statusOverlay').classList.add('open');
+}
+
+function closeStatus(){
+  document.getElementById('statusOverlay').classList.remove('open');
+  if(localStorage.getItem('sd_cart')===null){window.location='/orders.html';}
+}
+
+function escH(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+init();
+</script>
+</body>
+</html>

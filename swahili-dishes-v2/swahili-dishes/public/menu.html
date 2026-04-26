@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="modern-coastal">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Menu — Swahili Dishes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/theme.css"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--color-bg);color:var(--color-text-primary);font-family:var(--font-body);}
+    .nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:var(--nav-blur);border-bottom:1px solid var(--color-border);height:64px;display:flex;align-items:center;padding:0 40px;justify-content:space-between;}
+    .nav-logo{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--color-primary);text-decoration:none;}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:11px 22px;border-radius:999px;font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:all 350ms cubic-bezier(0.34,1.56,0.64,1);}
+    .btn-primary{background:var(--btn-primary-bg);color:var(--btn-primary-text);box-shadow:0 4px 14px color-mix(in srgb,var(--color-primary) 30%,transparent);}
+    .btn-primary:hover{background:var(--btn-primary-hover);transform:translateY(-2px);}
+    .btn-outline{background:transparent;color:var(--color-primary);border:1.5px solid var(--color-primary);}
+    .btn-ghost{background:transparent;color:var(--color-text-secondary);border:1.5px solid var(--color-border);}
+    .btn-ghost:hover{border-color:var(--color-primary);color:var(--color-primary);}
+
+    /* Page header */
+    .page-hero{padding:48px 80px 0;background:var(--color-bg);background-image:var(--hero-gradient);}
+    .page-title{font-family:var(--font-display);font-size:clamp(28px,4vw,48px);margin-bottom:8px;}
+    .page-sub{font-size:15px;color:var(--color-text-secondary);margin-bottom:32px;}
+
+    /* Search + filter bar */
+    .filter-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 80px 24px;background:var(--color-bg);background-image:var(--hero-gradient);}
+    .search-wrap{display:flex;align-items:center;background:var(--color-bg-surface);border:1.5px solid var(--color-border);border-radius:999px;padding:8px 8px 8px 18px;gap:8px;flex:1;max-width:400px;transition:all 150ms;}
+    .search-wrap:focus-within{border-color:var(--color-primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--color-primary) 12%,transparent);}
+    .search-wrap input{border:none;outline:none;background:transparent;font-family:var(--font-body);font-size:14px;color:var(--color-text-primary);width:100%;}
+    .search-wrap input::placeholder{color:var(--color-text-muted);}
+    .search-btn{background:var(--btn-primary-bg);color:var(--btn-primary-text);border:none;border-radius:999px;padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer;}
+    select.filter-select{padding:10px 14px;border:1.5px solid var(--color-border);border-radius:999px;background:var(--color-bg-surface);color:var(--color-text-secondary);font-family:var(--font-body);font-size:13px;cursor:pointer;outline:none;transition:border-color 150ms;}
+    select.filter-select:focus{border-color:var(--color-primary);}
+
+    /* Category tabs */
+    .cat-bar{display:flex;gap:8px;overflow-x:auto;padding:0 80px 24px;scrollbar-width:none;}
+    .cat-bar::-webkit-scrollbar{display:none;}
+    .cat-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid var(--color-border);background:var(--color-bg-surface);color:var(--color-text-secondary);white-space:nowrap;transition:all 200ms;flex-shrink:0;font-family:var(--font-body);}
+    .cat-pill:hover,.cat-pill.active{background:var(--btn-primary-bg);color:var(--btn-primary-text);border-color:var(--btn-primary-bg);box-shadow:0 4px 12px color-mix(in srgb,var(--color-primary) 30%,transparent);transform:translateY(-2px);}
+
+    /* Main layout */
+    .main{display:grid;grid-template-columns:240px 1fr;gap:0;min-height:calc(100vh - 64px);}
+    @media(max-width:1024px){.main{grid-template-columns:1fr;}}
+
+    /* Sidebar */
+    .sidebar{background:var(--color-bg-surface);border-right:1px solid var(--color-border);padding:28px 20px;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;}
+    @media(max-width:1024px){.sidebar{display:none;}}
+    .sidebar h3{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--color-text-muted);margin-bottom:14px;}
+    .filter-group{margin-bottom:28px;}
+    .filter-opt{display:flex;align-items:center;gap:8px;padding:8px 0;cursor:pointer;font-size:13px;color:var(--color-text-secondary);transition:color 150ms;}
+    .filter-opt:hover{color:var(--color-primary);}
+    .filter-opt input{accent-color:var(--color-primary);}
+    .price-row{display:flex;gap:8px;align-items:center;margin-top:8px;}
+    .price-input{width:90px;padding:8px 10px;border:1.5px solid var(--color-border);border-radius:8px;background:var(--color-bg);color:var(--color-text-primary);font-family:var(--font-body);font-size:13px;outline:none;}
+    .price-input:focus{border-color:var(--color-primary);}
+
+    /* Content area */
+    .content{padding:28px 40px;}
+    .content-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+    .result-count{font-size:13px;color:var(--color-text-muted);}
+    .sort-select{padding:8px 12px;border:1.5px solid var(--color-border);border-radius:8px;background:var(--color-bg-surface);color:var(--color-text-secondary);font-family:var(--font-body);font-size:13px;outline:none;cursor:pointer;}
+    .sort-select:focus{border-color:var(--color-primary);}
+
+    /* Menu grid */
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(256px,1fr));gap:20px;}
+
+    /* Card */
+    .mc{background:var(--card-bg);border:var(--card-border);border-radius:18px;box-shadow:var(--card-shadow);overflow:hidden;cursor:pointer;transition:all 280ms cubic-bezier(0.4,0,0.2,1);}
+    .mc:hover{box-shadow:var(--card-shadow-hover);transform:translateY(-6px);}
+    .mc:hover .mc-emo{transform:scale(1.08);}
+    .mc-img{height:180px;overflow:hidden;background:var(--color-bg-muted);position:relative;display:flex;align-items:center;justify-content:center;}
+    .mc-emo{font-size:72px;transition:transform 480ms;}
+    .mc-badge{position:absolute;top:10px;left:10px;background:var(--badge-bg);color:var(--badge-text);font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.7px;}
+    .mc-fav{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--color-bg-surface);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:transform 300ms;}
+    .mc-fav:hover{transform:scale(1.3);}
+    .mc-body{padding:14px 16px;}
+    .mc-title{font-family:var(--font-display);font-size:16px;font-weight:600;margin-bottom:4px;}
+    .mc-desc{font-size:12px;color:var(--color-text-muted);line-height:1.5;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .mc-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;}
+    .mc-tag{font-size:10px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--color-secondary) 10%,transparent);color:var(--color-secondary-dark,var(--color-secondary));}
+    .mc-meta{display:flex;gap:10px;font-size:11px;color:var(--color-text-muted);margin-bottom:12px;}
+    .mc-footer{display:flex;align-items:center;justify-content:space-between;}
+    .mc-price{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--color-primary);}
+    .mc-price s{font-size:12px;color:var(--color-text-muted);font-family:var(--font-body);font-weight:400;margin-right:4px;}
+    .mc-add{width:36px;height:36px;border-radius:50%;border:none;background:var(--btn-primary-bg);color:var(--btn-primary-text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 400ms cubic-bezier(0.34,1.56,0.64,1);box-shadow:0 4px 12px color-mix(in srgb,var(--color-primary) 30%,transparent);}
+    .mc-add:hover{transform:scale(1.2) rotate(90deg);}
+    .mc-add:active{transform:scale(.9);}
+    .mc-add.added{background:#2E7D52;transform:scale(1.1);}
+
+    /* Empty state */
+    .empty-state{grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--color-text-muted);}
+    .empty-emoji{font-size:64px;margin-bottom:16px;}
+
+    /* Skeleton */
+    .skeleton{background:linear-gradient(90deg,var(--color-bg-muted) 25%,var(--color-bg-subtle) 50%,var(--color-bg-muted) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px;}
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+    /* Pagination */
+    .pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:40px;padding-bottom:40px;}
+    .page-btn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--color-border);background:var(--color-bg-surface);cursor:pointer;font-size:13px;font-weight:600;color:var(--color-text-secondary);display:flex;align-items:center;justify-content:center;transition:all 200ms;font-family:var(--font-body);}
+    .page-btn:hover,.page-btn.active{background:var(--btn-primary-bg);color:var(--btn-primary-text);border-color:var(--btn-primary-bg);}
+    .page-btn:disabled{opacity:.4;cursor:default;}
+
+    /* Cart pill */
+    .cart-float{position:fixed;bottom:24px;right:24px;z-index:1000;}
+    .cart-pill-btn{background:var(--btn-primary-bg);color:var(--btn-primary-text);border:none;border-radius:999px;padding:14px 22px;font-family:var(--font-body);font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 8px 28px color-mix(in srgb,var(--color-primary) 40%,transparent);display:flex;align-items:center;gap:10px;transition:all 350ms cubic-bezier(0.34,1.56,0.64,1);}
+    .cart-pill-btn:hover{transform:scale(1.05);}
+    .cart-count-badge{background:rgba(255,255,255,0.25);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;}
+
+    /* Toast */
+    .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--color-text-primary);color:var(--color-bg);padding:12px 20px;border-radius:12px;font-size:13px;font-weight:500;box-shadow:0 8px 28px rgba(0,0,0,.2);z-index:9999;transition:transform 350ms cubic-bezier(0.34,1.56,0.64,1);white-space:nowrap;}
+    .toast.show{transform:translateX(-50%) translateY(0);}
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="nav-logo">🌊 Swahili Dishes</a>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <a href="/" class="btn btn-ghost" style="padding:9px 16px;font-size:13px;">← Home</a>
+    <a href="/checkout.html" class="btn btn-primary" id="checkoutNav">Cart (0)</a>
+  </div>
+</nav>
+
+<!-- Page hero + filters -->
+<div class="page-hero">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div>
+      <p style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--color-primary);margin-bottom:8px;">Our Menu</p>
+      <h1 class="page-title">Coastal Favourites</h1>
+      <p class="page-sub">120+ authentic Swahili dishes — freshly prepared and delivered to your door</p>
+    </div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Search dishes, ingredients…" oninput="debouncedSearch()"/>
+    <button class="search-btn" onclick="performSearch()">🔍</button>
+  </div>
+  <select class="filter-select" id="spiceFilter" onchange="applyFilters()">
+    <option value="">🌶 Any spice</option>
+    <option value="none">No spice</option>
+    <option value="mild">Mild</option>
+    <option value="medium">Medium</option>
+    <option value="hot">Hot</option>
+    <option value="extra-hot">Extra Hot</option>
+  </select>
+  <select class="filter-select" id="dietFilter" onchange="applyFilters()">
+    <option value="">🥗 Any diet</option>
+    <option value="vegetarian">Vegetarian</option>
+    <option value="vegan">Vegan</option>
+    <option value="halal">Halal</option>
+    <option value="gluten-free">Gluten-Free</option>
+  </select>
+</div>
+
+<div class="cat-bar" id="catBar">
+  <button class="cat-pill active" data-cat="">🌊 All Dishes</button>
+  <button class="cat-pill" data-cat="seafood">🦞 Seafood</button>
+  <button class="cat-pill" data-cat="nyama-choma">🍖 Nyama Choma</button>
+  <button class="cat-pill" data-cat="rice-dishes">🍚 Rice Dishes</button>
+  <button class="cat-pill" data-cat="stews">🫙 Stews</button>
+  <button class="cat-pill" data-cat="salads">🥗 Salads</button>
+  <button class="cat-pill" data-cat="drinks">🍹 Drinks</button>
+  <button class="cat-pill" data-cat="desserts">🍮 Desserts</button>
+  <button class="cat-pill" data-cat="snacks">🥙 Snacks</button>
+</div>
+
+<div class="main">
+  <!-- Sidebar filters -->
+  <aside class="sidebar">
+    <div class="filter-group">
+      <h3>Price Range</h3>
+      <div class="price-row">
+        <input class="price-input" type="number" id="minPrice" placeholder="Min" onchange="applyFilters()"/>
+        <span style="color:var(--color-text-muted)">–</span>
+        <input class="price-input" type="number" id="maxPrice" placeholder="Max" onchange="applyFilters()"/>
+      </div>
+    </div>
+    <div class="filter-group">
+      <h3>Dietary</h3>
+      <label class="filter-opt"><input type="checkbox" value="vegetarian" onchange="applyFilters()"/> Vegetarian</label>
+      <label class="filter-opt"><input type="checkbox" value="vegan" onchange="applyFilters()"/> Vegan</label>
+      <label class="filter-opt"><input type="checkbox" value="halal" onchange="applyFilters()"/> Halal</label>
+      <label class="filter-opt"><input type="checkbox" value="gluten-free" onchange="applyFilters()"/> Gluten-Free</label>
+      <label class="filter-opt"><input type="checkbox" value="nut-free" onchange="applyFilters()"/> Nut-Free</label>
+    </div>
+    <div class="filter-group">
+      <h3>Availability</h3>
+      <label class="filter-opt"><input type="checkbox" id="flashOnly" onchange="applyFilters()"/> Flash Sales only</label>
+      <label class="filter-opt"><input type="checkbox" id="featuredOnly" onchange="applyFilters()"/> Featured only</label>
+    </div>
+    <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;" onclick="clearFilters()">Clear All Filters</button>
+  </aside>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="content-header">
+      <span class="result-count" id="resultCount">Loading…</span>
+      <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+        <option value="-rating.average">⭐ Top Rated</option>
+        <option value="price">💰 Price: Low → High</option>
+        <option value="-price">💰 Price: High → Low</option>
+        <option value="-createdAt">🆕 Newest</option>
+        <option value="preparationTime">⏱ Fastest</option>
+      </select>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<!-- Cart float button -->
+<div class="cart-float" id="cartFloat" style="display:none;">
+  <button class="cart-pill-btn" onclick="window.location='/checkout.html'">
+    🛒 View Cart
+    <span class="cart-count-badge" id="cartCountBadge">0</span>
+    · <span id="cartTotalBadge">KES 0</span>
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const EMOJIS = {'seafood':'🦞','rice-dishes':'🍚','nyama-choma':'🍖','stews':'🫙','salads':'🥗','drinks':'🍹','desserts':'🍮','snacks':'🥙'};
+const STATIC = [
+  {_id:'s1',name:'Coconut Prawn Curry',description:'Plump Malindi prawns simmered in aromatic coconut milk.',category:'seafood',price:850,spiceLevel:'medium',preparationTime:20,isFeatured:true,rating:{average:4.9},dietaryTags:['halal','gluten-free']},
+  {_id:'s2',name:'Pilau ya Pwani',description:'Fragrant coastal pilau with whole spices and tender beef.',category:'rice-dishes',price:620,spiceLevel:'mild',preparationTime:25,isFeatured:true,rating:{average:4.8},dietaryTags:['halal']},
+  {_id:'s3',name:'Grilled Tuna Steak',description:'Ocean-fresh tuna with tamarind glaze and mango salsa.',category:'seafood',price:1100,spiceLevel:'mild',preparationTime:18,isFeatured:true,rating:{average:4.7},dietaryTags:['halal','gluten-free']},
+  {_id:'s4',name:'Mtuzi wa Samaki',description:'Classic Swahili fish curry with tomato and coconut milk.',category:'stews',price:750,spiceLevel:'hot',preparationTime:22,isFeatured:true,rating:{average:4.9},dietaryTags:['halal','gluten-free']},
+  {_id:'s5',name:'Nyama Choma Plate',description:'Slow-roasted goat with kachumbari and stone-ground ugali.',category:'nyama-choma',price:950,spiceLevel:'mild',preparationTime:30,isFeatured:true,rating:{average:4.8},dietaryTags:['halal','gluten-free']},
+  {_id:'s6',name:'Halwa ya Zanzibar',description:'Traditional Zanzibari halwa with rosewater and pistachios.',category:'desserts',price:280,spiceLevel:'none',preparationTime:5,isFeatured:true,rating:{average:4.9},dietaryTags:['vegetarian','halal']},
+  {_id:'s7',name:'Samaki wa Kupaka',description:'Whole grilled fish with coconut-tamarind sauce.',category:'seafood',price:1350,spiceLevel:'medium',preparationTime:35,isChefSpecial:true,rating:{average:4.8},dietaryTags:['halal','gluten-free']},
+  {_id:'s8',name:'Matoke ya Nazi',description:'Green bananas in coconut milk — vegan coastal staple.',category:'stews',price:380,spiceLevel:'mild',preparationTime:20,rating:{average:4.5},dietaryTags:['vegan','halal','gluten-free']},
+  {_id:'s9',name:'Tamarind Prawns',description:'Tiger prawns in sticky tamarind and chilli.',category:'seafood',price:1200,discountedPrice:980,spiceLevel:'hot',preparationTime:22,isFlashSale:true,rating:{average:4.7},dietaryTags:['halal']},
+  {_id:'s10',name:'Biryani ya Pwani',description:'Layered biryani with marinated chicken and fried onions.',category:'rice-dishes',price:780,spiceLevel:'medium',preparationTime:30,isChefSpecial:true,rating:{average:4.8},dietaryTags:['halal']},
+  {_id:'s11',name:'Madafu Fresh Coconut',description:'Young coconut served ice-cold — straight from the coast.',category:'drinks',price:150,spiceLevel:'none',preparationTime:2,rating:{average:4.9},dietaryTags:['vegan','halal','gluten-free']},
+  {_id:'s12',name:'Urojo Zanzibar Mix',description:'Iconic Zanzibar street soup with mango and tamarind.',category:'snacks',price:320,spiceLevel:'medium',preparationTime:10,rating:{average:4.6},dietaryTags:['vegetarian','halal']},
+];
+
+let state={items:[],filtered:[],page:1,limit:12,category:'',cart:JSON.parse(localStorage.getItem('sd_cart')||'[]')};
+let debounceTimer;
+
+function escH(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+async function loadItems(){
+  try{
+    const p=new URLSearchParams({limit:100,sort:'-rating.average'});
+    const r=await fetch('/api/v1/menu?'+p,{credentials:'include'});
+    if(!r.ok) throw new Error();
+    const {data}=await r.json();
+    state.items=data;
+  }catch{state.items=STATIC;}
+  applyFilters();
+}
+
+function applyFilters(){
+  const search=document.getElementById('searchInput').value.toLowerCase().trim();
+  const spice=document.getElementById('spiceFilter').value;
+  const sort=document.getElementById('sortSelect').value;
+  const minP=Number(document.getElementById('minPrice').value)||0;
+  const maxP=Number(document.getElementById('maxPrice').value)||Infinity;
+  const flashOnly=document.getElementById('flashOnly').checked;
+  const featOnly=document.getElementById('featuredOnly').checked;
+  const dietCbs=[...document.querySelectorAll('.filter-opt input[type=checkbox]:not(#flashOnly):not(#featuredOnly)')].filter(c=>c.checked).map(c=>c.value);
+
+  let items=state.items.filter(item=>{
+    if(state.category&&item.category!==state.category) return false;
+    if(search&&!item.name.toLowerCase().includes(search)&&!item.description.toLowerCase().includes(search)) return false;
+    if(spice&&item.spiceLevel!==spice) return false;
+    const p=item.discountedPrice||item.price;
+    if(p<minP||p>maxP) return false;
+    if(flashOnly&&!item.isFlashSale) return false;
+    if(featOnly&&!item.isFeatured) return false;
+    if(dietCbs.length&&!dietCbs.every(d=>(item.dietaryTags||[]).includes(d))) return false;
+    return true;
+  });
+
+  // Sort
+  items.sort((a,b)=>{
+    if(sort==='-rating.average') return (b.rating?.average||0)-(a.rating?.average||0);
+    if(sort==='price') return (a.discountedPrice||a.price)-(b.discountedPrice||b.price);
+    if(sort==='-price') return (b.discountedPrice||b.price)-(a.discountedPrice||a.price);
+    if(sort==='preparationTime') return (a.preparationTime||30)-(b.preparationTime||30);
+    return 0;
+  });
+
+  state.filtered=items;
+  state.page=1;
+  renderPage();
+}
+
+function renderPage(){
+  const start=(state.page-1)*state.limit;
+  const slice=state.filtered.slice(start,start+state.limit);
+  document.getElementById('resultCount').textContent=`${state.filtered.length} dish${state.filtered.length!==1?'es':''}`;
+  renderCards(slice);
+  renderPagination();
+}
+
+function renderCards(items){
+  const grid=document.getElementById('menuGrid');
+  if(!items.length){
+    grid.innerHTML=`<div class="empty-state"><div class="empty-emoji">🍽</div><p style="font-size:15px;font-weight:600;margin-bottom:6px;">No dishes found</p><p style="font-size:13px;">Try adjusting your filters</p></div>`;
+    return;
+  }
+  grid.innerHTML=items.map(item=>{
+    const emo=EMOJIS[item.category]||'🍽';
+    const effP=item.discountedPrice&&item.discountedPrice<item.price?item.discountedPrice:item.price;
+    const priceHtml=item.discountedPrice&&item.discountedPrice<item.price
+      ?`<s>KES ${item.price.toLocaleString()}</s> KES ${effP.toLocaleString()}`
+      :`KES ${effP.toLocaleString()}`;
+    const badge=item.isChefSpecial?'👨‍🍳 Chef Special':item.isFlashSale?'⚡ Flash Sale':item.isFeatured?'⭐ Featured':'';
+    const tags=(item.dietaryTags||[]).slice(0,3).map(t=>`<span class="mc-tag">${t}</span>`).join('');
+    return `<div class="mc" id="mc-${item._id}">
+      <div class="mc-img">
+        <div class="mc-emo">${emo}</div>
+        ${badge?`<span class="mc-badge">${badge}</span>`:''}
+        <button class="mc-fav" onclick="toggleFav(this,event)" title="Favourite">🤍</button>
+      </div>
+      <div class="mc-body">
+        <div class="mc-title">${escH(item.name)}</div>
+        <div class="mc-desc">${escH(item.description)}</div>
+        ${tags?`<div class="mc-tags">${tags}</div>`:''}
+        <div class="mc-meta">
+          <span>⭐${(item.rating?.average||4.5).toFixed(1)}</span>
+          <span>⏱${item.preparationTime||20}min</span>
+          ${item.spiceLevel&&item.spiceLevel!=='none'?`<span>🌶${item.spiceLevel}</span>`:''}
+        </div>
+        <div class="mc-footer">
+          <div class="mc-price">${priceHtml}<small style="font-size:11px;color:var(--color-text-muted);font-family:var(--font-body);"> /serving</small></div>
+          <button class="mc-add" id="add-${item._id}" onclick="addCart('${item._id}','${escH(item.name)}',${effP},'${emo}',this)">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderPagination(){
+  const total=Math.ceil(state.filtered.length/state.limit);
+  const pag=document.getElementById('pagination');
+  if(total<=1){pag.innerHTML='';return;}
+  let html=`<button class="page-btn" onclick="goPage(${state.page-1})" ${state.page===1?'disabled':''}>‹</button>`;
+  for(let i=1;i<=total;i++) html+=`<button class="page-btn${i===state.page?' active':''}" onclick="goPage(${i})">${i}</button>`;
+  html+=`<button class="page-btn" onclick="goPage(${state.page+1})" ${state.page===total?'disabled':''}>›</button>`;
+  pag.innerHTML=html;
+}
+
+function goPage(p){state.page=p;renderPage();window.scrollTo({top:300,behavior:'smooth'});}
+
+// Category pills
+document.getElementById('catBar').addEventListener('click',e=>{
+  const pill=e.target.closest('.cat-pill');
+  if(!pill)return;
+  document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));
+  pill.classList.add('active');
+  state.category=pill.dataset.cat;
+  applyFilters();
+});
+
+// Debounced search
+function debouncedSearch(){clearTimeout(debounceTimer);debounceTimer=setTimeout(applyFilters,350);}
+function performSearch(){applyFilters();}
+
+function clearFilters(){
+  document.getElementById('searchInput').value='';
+  document.getElementById('spiceFilter').value='';
+  document.getElementById('dietFilter').value='';
+  document.getElementById('minPrice').value='';
+  document.getElementById('maxPrice').value='';
+  document.getElementById('flashOnly').checked=false;
+  document.getElementById('featuredOnly').checked=false;
+  document.querySelectorAll('.filter-opt input[type=checkbox]').forEach(c=>c.checked=false);
+  document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));
+  document.querySelector('.cat-pill[data-cat=""]').classList.add('active');
+  state.category='';
+  applyFilters();
+}
+
+// Cart
+function addCart(id,name,price,emoji,btn){
+  const ex=state.cart.find(i=>i.id===id);
+  if(ex)ex.qty++;else state.cart.push({id,name,price,emoji,qty:1});
+  localStorage.setItem('sd_cart',JSON.stringify(state.cart));
+  updateCartUI();
+  showToast(`✓ ${name} added!`);
+  btn.textContent='✓';btn.classList.add('added');
+  setTimeout(()=>{btn.textContent='+';btn.classList.remove('added');},900);
+}
+
+function updateCartUI(){
+  const total=state.cart.reduce((s,i)=>s+i.qty,0);
+  const sum=state.cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cartCountBadge').textContent=total;
+  document.getElementById('cartTotalBadge').textContent=`KES ${sum.toLocaleString()}`;
+  document.getElementById('cartFloat').style.display=total?'block':'none';
+  document.getElementById('checkoutNav').textContent=`Cart (${total})`;
+}
+
+function toggleFav(btn,e){e.stopPropagation();btn.textContent=btn.textContent==='❤️'?'🤍':'❤️';btn.style.transform='scale(1.3)';setTimeout(()=>btn.style.transform='',300);}
+
+let toastTimer;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2500);}
+
+// Init
+updateCartUI();
+loadItems();
+</script>
+</body>
+</html>

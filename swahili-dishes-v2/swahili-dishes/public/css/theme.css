@@ -1,0 +1,840 @@
+/* ============================================================
+   SWAHILI DISHES — Design Token System
+   5 Themes: Modern Coastal | Swahili Sands | Sultan's Feast |
+             Midnight Munch | Spice Route
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Cinzel:wght@400;600&family=Josefin+Sans:wght@300;400;600;700&family=Bebas+Neue&family=Lora:ital,wght@0,400;1,400&family=Syne:wght@400;600;700;800&display=swap');
+
+/* ============================================================
+   BASE TOKENS (shared across all themes)
+   ============================================================ */
+:root {
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.10);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.14);
+  --shadow-float: 0 20px 64px rgba(0,0,0,0.18);
+
+  --transition-fast: 150ms cubic-bezier(0.4,0,0.2,1);
+  --transition-base: 280ms cubic-bezier(0.4,0,0.2,1);
+  --transition-slow: 480ms cubic-bezier(0.4,0,0.2,1);
+  --transition-bounce: 400ms cubic-bezier(0.34,1.56,0.64,1);
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 40px;
+  --spacing-2xl: 64px;
+  --spacing-3xl: 96px;
+}
+
+/* ============================================================
+   THEME 1 — MODERN COASTAL (default)
+   Inspired by the Indian Ocean coast of Kenya.
+   Terracotta warmth + deep teal waters + ivory sands.
+   Font: Playfair Display (headings) + DM Sans (body)
+   ============================================================ */
+[data-theme="modern-coastal"],
+.theme-modern-coastal {
+  /* Core Palette */
+  --color-primary:       #C1634F;   /* terracotta */
+  --color-primary-light: #E8917D;
+  --color-primary-dark:  #8F3D2D;
+
+  --color-secondary:     #2A7D6F;   /* deep teal */
+  --color-secondary-light: #4BA99A;
+  --color-secondary-dark:  #1A5249;
+
+  --color-accent:        #E8A24A;   /* warm amber / saffron */
+  --color-accent-light:  #F5C47A;
+  --color-accent-dark:   #B87A2E;
+
+  /* Neutrals */
+  --color-bg:            #FAF7F2;   /* ivory */
+  --color-bg-surface:    #FFFFFF;
+  --color-bg-subtle:     #F2EDE5;
+  --color-bg-muted:      #E8DFD2;
+
+  --color-text-primary:  #1E1A16;
+  --color-text-secondary:#5A4E42;
+  --color-text-muted:    #9B8E82;
+  --color-text-inverse:  #FAF7F2;
+
+  --color-border:        #DDD5C9;
+  --color-border-strong: #B8AA9E;
+
+  /* Semantic */
+  --color-success:       #2E7D52;
+  --color-warning:       #D4860A;
+  --color-error:         #B83232;
+
+  /* Typography */
+  --font-display:        'Playfair Display', Georgia, serif;
+  --font-body:           'DM Sans', system-ui, sans-serif;
+  --font-mono:           'Courier New', monospace;
+
+  /* Component Tokens */
+  --nav-bg:              rgba(250,247,242,0.92);
+  --nav-blur:            saturate(180%) blur(16px);
+  --card-bg:             #FFFFFF;
+  --card-border:         1px solid rgba(200,185,170,0.4);
+  --card-shadow:         0 2px 16px rgba(140,80,50,0.08);
+  --card-shadow-hover:   0 12px 48px rgba(140,80,50,0.14);
+  --btn-primary-bg:      #C1634F;
+  --btn-primary-text:    #FAF7F2;
+  --btn-primary-hover:   #A8503E;
+  --badge-bg:            rgba(193,99,79,0.1);
+  --badge-text:          #8F3D2D;
+  --hero-gradient:       linear-gradient(135deg, rgba(193,99,79,0.08) 0%, rgba(42,125,111,0.08) 100%);
+  --texture-overlay:     url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='0.5' fill='%23C1634F' fill-opacity='0.06'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   THEME 2 — SWAHILI SANDS
+   Sun-bleached coral walls, mango yellows, driftwood grays.
+   Warm editorial luxury. Aged paper + vivid spice pops.
+   Font: Cinzel (headings) + Lora (body)
+   ============================================================ */
+[data-theme="swahili-sands"],
+.theme-swahili-sands {
+  --color-primary:       #D4952A;   /* mango / turmeric */
+  --color-primary-light: #E8B85C;
+  --color-primary-dark:  #A06E18;
+
+  --color-secondary:     #8B5A3C;   /* driftwood / warm brown */
+  --color-secondary-light: #B8805C;
+  --color-secondary-dark:  #5C3420;
+
+  --color-accent:        #E85D2A;   /* paprika red-orange */
+  --color-accent-light:  #F5844D;
+  --color-accent-dark:   #B83D18;
+
+  --color-bg:            #FDF6E8;   /* aged parchment */
+  --color-bg-surface:    #FFFBF0;
+  --color-bg-subtle:     #F5EDD6;
+  --color-bg-muted:      #EDE0C0;
+
+  --color-text-primary:  #2C1F0E;
+  --color-text-secondary:#6B4E28;
+  --color-text-muted:    #A88A60;
+  --color-text-inverse:  #FDF6E8;
+
+  --color-border:        #E0C898;
+  --color-border-strong: #C4A260;
+
+  --color-success:       #3A7540;
+  --color-warning:       #B87A10;
+  --color-error:         #C03030;
+
+  --font-display:        'Cinzel', Georgia, serif;
+  --font-body:           'Lora', Georgia, serif;
+  --font-mono:           'Courier New', monospace;
+
+  --nav-bg:              rgba(253,246,232,0.94);
+  --nav-blur:            saturate(150%) blur(12px);
+  --card-bg:             #FFFBF0;
+  --card-border:         1px solid rgba(200,160,80,0.35);
+  --card-shadow:         0 2px 16px rgba(180,120,40,0.1);
+  --card-shadow-hover:   0 16px 56px rgba(180,120,40,0.18);
+  --btn-primary-bg:      #D4952A;
+  --btn-primary-text:    #2C1F0E;
+  --btn-primary-hover:   #B87A20;
+  --badge-bg:            rgba(212,149,42,0.12);
+  --badge-text:          #A06E18;
+  --hero-gradient:       linear-gradient(135deg, rgba(212,149,42,0.1) 0%, rgba(232,93,42,0.06) 100%);
+}
+
+/* ============================================================
+   THEME 3 — SULTAN'S FEAST
+   Zanzibar palace jewel tones. Rich crimson, deep indigo,
+   burnished gold. Opulent maximalism.
+   Font: Syne (headings) + DM Sans (body)
+   ============================================================ */
+[data-theme="sultans-feast"],
+.theme-sultans-feast {
+  --color-primary:       #9B2040;   /* deep crimson */
+  --color-primary-light: #C84860;
+  --color-primary-dark:  #6A1028;
+
+  --color-secondary:     #2E4080;   /* royal indigo */
+  --color-secondary-light: #5068B8;
+  --color-secondary-dark:  #1A2658;
+
+  --color-accent:        #C89A28;   /* burnished gold */
+  --color-accent-light:  #E0C060;
+  --color-accent-dark:   #9A7010;
+
+  --color-bg:            #F8F4F0;
+  --color-bg-surface:    #FFFFFF;
+  --color-bg-subtle:     #F0EAE4;
+  --color-bg-muted:      #E4D8CC;
+
+  --color-text-primary:  #18100C;
+  --color-text-secondary:#4A3028;
+  --color-text-muted:    #8A6858;
+  --color-text-inverse:  #F8F4F0;
+
+  --color-border:        #D8C8B8;
+  --color-border-strong: #B8A090;
+
+  --color-success:       #267040;
+  --color-warning:       #C08010;
+  --color-error:         #A82020;
+
+  --font-display:        'Syne', system-ui, sans-serif;
+  --font-body:           'DM Sans', system-ui, sans-serif;
+  --font-mono:           'Courier New', monospace;
+
+  --nav-bg:              rgba(248,244,240,0.95);
+  --nav-blur:            saturate(200%) blur(20px);
+  --card-bg:             #FFFFFF;
+  --card-border:         1px solid rgba(155,32,64,0.15);
+  --card-shadow:         0 2px 16px rgba(155,32,64,0.08);
+  --card-shadow-hover:   0 16px 56px rgba(155,32,64,0.14);
+  --btn-primary-bg:      #9B2040;
+  --btn-primary-text:    #F8F4F0;
+  --btn-primary-hover:   #7A1830;
+  --badge-bg:            rgba(200,154,40,0.12);
+  --badge-text:          #8A6810;
+  --hero-gradient:       linear-gradient(135deg, rgba(155,32,64,0.07) 0%, rgba(46,64,128,0.07) 100%);
+}
+
+/* ============================================================
+   THEME 4 — MIDNIGHT MUNCH
+   Late-night neon Nairobi energy. Deep charcoal base,
+   electric teal + hot coral pops. Student/Gen-Z market.
+   Font: Josefin Sans (headings) + DM Sans (body)
+   ============================================================ */
+[data-theme="midnight-munch"],
+.theme-midnight-munch {
+  --color-primary:       #00D4B8;   /* electric teal */
+  --color-primary-light: #4DECD8;
+  --color-primary-dark:  #00A890;
+
+  --color-secondary:     #FF5A3D;   /* hot coral */
+  --color-secondary-light: #FF8066;
+  --color-secondary-dark:  #D43820;
+
+  --color-accent:        #FFD230;   /* neon yellow */
+  --color-accent-light:  #FFE060;
+  --color-accent-dark:   #D4A810;
+
+  --color-bg:            #0F1118;   /* deep charcoal */
+  --color-bg-surface:    #1A1D28;
+  --color-bg-subtle:     #232638;
+  --color-bg-muted:      #2E3248;
+
+  --color-text-primary:  #F0F2FA;
+  --color-text-secondary:#A8AABF;
+  --color-text-muted:    #6A6C80;
+  --color-text-inverse:  #0F1118;
+
+  --color-border:        rgba(255,255,255,0.08);
+  --color-border-strong: rgba(255,255,255,0.16);
+
+  --color-success:       #28C86A;
+  --color-warning:       #FFB820;
+  --color-error:         #FF4444;
+
+  --font-display:        'Josefin Sans', system-ui, sans-serif;
+  --font-body:           'DM Sans', system-ui, sans-serif;
+  --font-mono:           'Courier New', monospace;
+
+  --nav-bg:              rgba(15,17,24,0.9);
+  --nav-blur:            saturate(200%) blur(24px);
+  --card-bg:             #1A1D28;
+  --card-border:         1px solid rgba(0,212,184,0.15);
+  --card-shadow:         0 2px 16px rgba(0,0,0,0.4);
+  --card-shadow-hover:   0 16px 56px rgba(0,212,184,0.12);
+  --btn-primary-bg:      #00D4B8;
+  --btn-primary-text:    #0F1118;
+  --btn-primary-hover:   #00B89E;
+  --badge-bg:            rgba(0,212,184,0.12);
+  --badge-text:          #00D4B8;
+  --hero-gradient:       linear-gradient(135deg, rgba(0,212,184,0.08) 0%, rgba(255,90,61,0.08) 100%);
+}
+
+/* ============================================================
+   THEME 5 — SPICE ROUTE
+   East African trade routes. Emerald green, saffron orange,
+   warm cream. Fresh, organic, wellness-forward.
+   Font: Playfair Display (headings) + DM Sans (body)
+   ============================================================ */
+[data-theme="spice-route"],
+.theme-spice-route {
+  --color-primary:       #2D7A4F;   /* forest green */
+  --color-primary-light: #52A870;
+  --color-primary-dark:  #1A5438;
+
+  --color-secondary:     #E87B2A;   /* saffron orange */
+  --color-secondary-light: #F5A460;
+  --color-secondary-dark:  #B8560A;
+
+  --color-accent:        #D4C040;   /* lime / lemon zest */
+  --color-accent-light:  #E8D870;
+  --color-accent-dark:   #A89820;
+
+  --color-bg:            #F6FBF4;   /* fresh mint white */
+  --color-bg-surface:    #FFFFFF;
+  --color-bg-subtle:     #EBF5E8;
+  --color-bg-muted:      #D8ECD4;
+
+  --color-text-primary:  #121E14;
+  --color-text-secondary:#3A5C3E;
+  --color-text-muted:    #7A9880;
+  --color-text-inverse:  #F6FBF4;
+
+  --color-border:        #C4DEC0;
+  --color-border-strong: #9AC298;
+
+  --color-success:       #228040;
+  --color-warning:       #C07010;
+  --color-error:         #B83030;
+
+  --font-display:        'Playfair Display', Georgia, serif;
+  --font-body:           'DM Sans', system-ui, sans-serif;
+  --font-mono:           'Courier New', monospace;
+
+  --nav-bg:              rgba(246,251,244,0.92);
+  --nav-blur:            saturate(160%) blur(16px);
+  --card-bg:             #FFFFFF;
+  --card-border:         1px solid rgba(45,122,79,0.15);
+  --card-shadow:         0 2px 16px rgba(45,122,79,0.08);
+  --card-shadow-hover:   0 16px 56px rgba(45,122,79,0.14);
+  --btn-primary-bg:      #2D7A4F;
+  --btn-primary-text:    #F6FBF4;
+  --btn-primary-hover:   #1F5C38;
+  --badge-bg:            rgba(45,122,79,0.1);
+  --badge-text:          #1A5438;
+  --hero-gradient:       linear-gradient(135deg, rgba(45,122,79,0.08) 0%, rgba(232,123,42,0.08) 100%);
+}
+
+/* ============================================================
+   GLOBAL COMPONENT STYLES (theme-aware)
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+/* NAV */
+.sd-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--nav-bg);
+  backdrop-filter: var(--nav-blur);
+  -webkit-backdrop-filter: var(--nav-blur);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 var(--spacing-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  transition: box-shadow var(--transition-base);
+}
+
+.sd-nav.scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+.sd-nav__logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.sd-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  list-style: none;
+}
+
+.sd-nav__links a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+  position: relative;
+}
+
+.sd-nav__links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width var(--transition-base);
+  border-radius: var(--radius-pill);
+}
+
+.sd-nav__links a:hover {
+  color: var(--color-primary);
+}
+
+.sd-nav__links a:hover::after {
+  width: 100%;
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all var(--transition-bounce);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background var(--transition-fast);
+}
+
+.btn:hover::before {
+  background: rgba(255,255,255,0.12);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+
+.btn-primary:hover {
+  background: var(--btn-primary-hover);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--color-primary) 40%, transparent);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+}
+
+.btn-secondary:hover {
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  padding: 10px 16px;
+}
+
+.btn-ghost:hover {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+/* CARDS */
+.card {
+  background: var(--card-bg);
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-4px);
+}
+
+.card--flat {
+  box-shadow: none;
+  border: 1px solid var(--color-border);
+}
+
+.card--flat:hover {
+  box-shadow: var(--card-shadow);
+  transform: translateY(-2px);
+}
+
+/* MENU CARD */
+.menu-card {
+  background: var(--card-bg);
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.menu-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-6px);
+}
+
+.menu-card:hover .menu-card__img {
+  transform: scale(1.06);
+}
+
+.menu-card__img-wrap {
+  height: 200px;
+  overflow: hidden;
+  background: var(--color-bg-muted);
+  position: relative;
+}
+
+.menu-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.menu-card__badge {
+  position: absolute;
+  top: var(--spacing-md);
+  left: var(--spacing-md);
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.menu-card__body {
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.menu-card__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.menu-card__desc {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin-bottom: var(--spacing-md);
+}
+
+.menu-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-card__price {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.menu-card__add {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-bounce);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+
+.menu-card__add:hover {
+  background: var(--btn-primary-hover);
+  transform: scale(1.15) rotate(90deg);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--color-primary) 40%, transparent);
+}
+
+.menu-card__add:active {
+  transform: scale(0.95);
+}
+
+/* BADGE */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* SECTIONS */
+.section {
+  padding: var(--spacing-3xl) var(--spacing-xl);
+}
+
+.section__label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.1;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.section__subtitle {
+  font-size: 17px;
+  color: var(--color-text-secondary);
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+/* HERO */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  background: var(--color-bg);
+  background-image: var(--hero-gradient);
+  padding: var(--spacing-3xl) var(--spacing-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--texture-overlay);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* GRID */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+/* INPUT */
+.input {
+  width: 100%;
+  padding: 14px 20px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+/* DIVIDER */
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: var(--spacing-xl) 0;
+}
+
+/* SCROLL ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeup {
+  animation: fadeUp 0.6s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+.animate-fadein {
+  animation: fadeIn 0.5s ease both;
+}
+
+/* SEARCH BAR */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--color-bg-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 6px 6px 6px 20px;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-bar:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-primary);
+  flex: 1;
+}
+
+.search-bar input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* STAR RATING */
+.stars {
+  color: var(--color-accent);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+/* CATEGORY PILLS */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.pill:hover,
+.pill.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-bg);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+/* FOOTER */
+.footer {
+  background: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border);
+  padding: var(--spacing-3xl) var(--spacing-xl) var(--spacing-xl);
+}
+
+.footer__brand {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.footer__tagline {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* UTILITY */
+.text-center { text-align: center; }
+.max-w-prose { max-width: 680px; margin: 0 auto; }
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-sm { gap: var(--spacing-sm); }
+.gap-md { gap: var(--spacing-md); }
+.gap-lg { gap: var(--spacing-lg); }
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+.mb-xl { margin-bottom: var(--spacing-xl); }

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="modern-coastal">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>My Orders — Swahili Dishes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/theme.css"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--color-bg);color:var(--color-text-primary);font-family:var(--font-body);}
+    .nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:var(--nav-blur);border-bottom:1px solid var(--color-border);height:64px;display:flex;align-items:center;padding:0 40px;justify-content:space-between;}
+    .nav-logo{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--color-primary);text-decoration:none;}
+    .main{max-width:900px;margin:0 auto;padding:48px 24px;}
+    .page-title{font-family:var(--font-display);font-size:36px;font-weight:700;margin-bottom:6px;}
+    .page-sub{font-size:15px;color:var(--color-text-secondary);margin-bottom:32px;}
+    /* Status tabs */
+    .tabs{display:flex;gap:6px;margin-bottom:28px;flex-wrap:wrap;}
+    .tab{padding:8px 18px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid var(--color-border);background:var(--color-bg-surface);color:var(--color-text-secondary);transition:all 200ms;font-family:var(--font-body);}
+    .tab:hover,.tab.active{background:var(--btn-primary-bg);color:var(--btn-primary-text);border-color:var(--btn-primary-bg);}
+    /* Order card */
+    .order-card{background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:20px;padding:24px;margin-bottom:16px;transition:all 280ms;}
+    .order-card:hover{box-shadow:var(--card-shadow);transform:translateY(-2px);}
+    .order-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;}
+    .order-num{font-family:var(--font-display);font-size:18px;font-weight:700;}
+    .order-date{font-size:12px;color:var(--color-text-muted);margin-top:2px;}
+    .status-pill{padding:5px 14px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;}
+    .status-pending{background:rgba(255,193,7,.15);color:#B8860B;}
+    .status-confirmed,.status-preparing{background:rgba(33,150,243,.12);color:#1565C0;}
+    .status-ready,.status-out-for-delivery{background:rgba(156,39,176,.12);color:#6A1B9A;}
+    .status-delivered{background:rgba(46,125,82,.12);color:#1B5E20;}
+    .status-cancelled,.status-refunded{background:rgba(183,28,28,.12);color:#B71C1C;}
+    /* Progress tracker */
+    .tracker{display:flex;align-items:center;margin:16px 0;position:relative;}
+    .tracker-step{display:flex;flex-direction:column;align-items:center;flex:1;position:relative;z-index:1;}
+    .tracker-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;background:var(--color-bg-muted);border:2px solid var(--color-border);transition:all 300ms;}
+    .tracker-dot.done{background:var(--color-primary);border-color:var(--color-primary);color:#fff;}
+    .tracker-dot.active{background:var(--color-accent);border-color:var(--color-accent);color:#fff;animation:pulse 1.5s ease-in-out infinite;}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--color-accent) 40%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
+    .tracker-label{font-size:9px;color:var(--color-text-muted);margin-top:4px;text-align:center;max-width:60px;}
+    .tracker-line{position:absolute;top:14px;left:calc(50% + 14px);right:calc(-50% + 14px);height:2px;background:var(--color-border);z-index:0;}
+    .tracker-line.done{background:var(--color-primary);}
+    /* Items */
+    .order-items{background:var(--color-bg-subtle);border-radius:12px;padding:14px;margin-bottom:14px;}
+    .order-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--color-border);}
+    .order-item:last-child{border-bottom:none;}
+    .oi-emo{font-size:20px;flex-shrink:0;}
+    .oi-name{font-size:13px;flex:1;}
+    .oi-sub{font-size:12px;color:var(--color-text-muted);}
+    .oi-price{font-size:13px;font-weight:600;color:var(--color-primary);}
+    .order-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+    .total-text{font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--color-primary);}
+    .btn-sm{padding:9px 18px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--color-primary);background:transparent;color:var(--color-primary);font-family:var(--font-body);transition:all 200ms;}
+    .btn-sm:hover{background:var(--btn-primary-bg);color:var(--btn-primary-text);border-color:var(--btn-primary-bg);}
+    /* Rating stars */
+    .star-rating{display:flex;gap:4px;cursor:pointer;}
+    .star{font-size:22px;color:var(--color-border);transition:color 150ms;}
+    .star.on,.star:hover,.star:hover~.star-placeholder{color:var(--color-accent);}
+    /* Empty */
+    .empty{text-align:center;padding:80px 20px;color:var(--color-text-muted);}
+    .empty-icon{font-size:72px;margin-bottom:16px;}
+    /* Skeleton */
+    .skeleton{background:linear-gradient(90deg,var(--color-bg-muted) 25%,var(--color-bg-subtle) 50%,var(--color-bg-muted) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px;}
+    @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    /* Auth prompt */
+    .auth-prompt{text-align:center;padding:80px 20px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:999px;font-family:var(--font-body);font-size:14px;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:all 350ms cubic-bezier(0.34,1.56,0.64,1);}
+    .btn-primary{background:var(--btn-primary-bg);color:var(--btn-primary-text);}
+    .btn-primary:hover{background:var(--btn-primary-hover);transform:translateY(-2px);}
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <a href="/" class="nav-logo">🌊 Swahili Dishes</a>
+  <a href="/menu.html" style="font-size:13px;color:var(--color-primary);text-decoration:none;font-weight:500;">+ New Order</a>
+</nav>
+
+<div class="main">
+  <h1 class="page-title">My Orders</h1>
+  <p class="page-sub">Track your deliveries and reorder favourites</p>
+
+  <div id="authPrompt" class="auth-prompt" style="display:none;">
+    <div style="font-size:72px;margin-bottom:16px;">🔐</div>
+    <div style="font-family:var(--font-display);font-size:24px;font-weight:700;margin-bottom:8px;">Please log in</div>
+    <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:24px;">Log in to view your order history</p>
+    <a href="/" class="btn btn-primary">Log in →</a>
+  </div>
+
+  <div id="ordersSection">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-status="">All</button>
+      <button class="tab" data-status="pending,confirmed,preparing,ready,out-for-delivery">Active</button>
+      <button class="tab" data-status="delivered">Delivered</button>
+      <button class="tab" data-status="cancelled">Cancelled</button>
+    </div>
+    <div id="ordersList"></div>
+  </div>
+</div>
+
+<script>
+const user=JSON.parse(localStorage.getItem('sd_user')||'null');
+const token=localStorage.getItem('sd_token');
+
+const STATUSES=['pending','confirmed','preparing','ready','out-for-delivery','delivered','cancelled','refunded'];
+const TRACKER_STEPS=[
+  {key:'pending',icon:'📝',label:'Placed'},
+  {key:'confirmed',icon:'✅',label:'Confirmed'},
+  {key:'preparing',icon:'👨‍🍳',label:'Cooking'},
+  {key:'ready',icon:'🎁',label:'Ready'},
+  {key:'out-for-delivery',icon:'🛵',label:'On the way'},
+  {key:'delivered',icon:'🏡',label:'Delivered'},
+];
+
+const MOCK_ORDERS=[
+  {_id:'o1',orderNumber:'SD-260425-00001',status:'out-for-delivery',createdAt:new Date(Date.now()-20*60*1000),total:1120,delivery:{estimatedMinutes:8},payment:{method:'mpesa',status:'paid',mpesaReceiptNumber:'RCE123456'},items:[{name:'Coconut Prawn Curry',quantity:1,subtotal:850,menuItem:'s1'},{name:'Madafu Fresh Coconut',quantity:1,subtotal:150,menuItem:'s11'}],loyaltyPointsEarned:16},
+  {_id:'o2',orderNumber:'SD-260420-00098',status:'delivered',createdAt:new Date(Date.now()-5*24*60*60*1000),total:1530,payment:{method:'mpesa',status:'paid'},items:[{name:'Nyama Choma Plate',quantity:1,subtotal:950,menuItem:'s5'},{name:'Pilau ya Pwani',quantity:1,subtotal:620,menuItem:'s2'}],rating:{score:5},loyaltyPointsEarned:23},
+  {_id:'o3',orderNumber:'SD-260415-00067',status:'cancelled',createdAt:new Date(Date.now()-10*24*60*60*1000),total:750,payment:{method:'cash'},items:[{name:'Mtuzi wa Samaki',quantity:1,subtotal:750,menuItem:'s4'}],cancelReason:'Out of stock',loyaltyPointsEarned:0},
+];
+
+const EMOJIS={'s1':'🦞','s2':'🍚','s3':'🐟','s4':'🫙','s5':'🍖','s6':'🍮','s7':'🐟','s8':'🍌','s9':'🦞','s10':'🍚','s11':'🥥','s12':'🍵'};
+
+let currentFilter='';
+let orders=[];
+
+function init(){
+  if(!user||!token){
+    document.getElementById('authPrompt').style.display='block';
+    document.getElementById('ordersSection').style.display='none';
+    return;
+  }
+  loadOrders();
+}
+
+async function loadOrders(){
+  renderSkeleton();
+  try{
+    const r=await fetch('/api/v1/orders?limit=50',{headers:{Authorization:`Bearer ${token}`},credentials:'include'});
+    if(r.ok){const d=await r.json();orders=d.data;}else throw new Error();
+  }catch{orders=MOCK_ORDERS;}
+  renderOrders();
+}
+
+function renderSkeleton(){
+  document.getElementById('ordersList').innerHTML=Array(3).fill(0).map(()=>`
+    <div class="order-card">
+      <div class="skeleton" style="height:20px;width:200px;margin-bottom:8px;"></div>
+      <div class="skeleton" style="height:14px;width:120px;margin-bottom:16px;"></div>
+      <div class="skeleton" style="height:80px;margin-bottom:16px;"></div>
+      <div class="skeleton" style="height:36px;"></div>
+    </div>`).join('');
+}
+
+function renderOrders(){
+  let filtered=currentFilter
+    ?orders.filter(o=>currentFilter.split(',').includes(o.status))
+    :orders;
+
+  const list=document.getElementById('ordersList');
+  if(!filtered.length){
+    list.innerHTML=`<div class="empty"><div class="empty-icon">📦</div><p style="font-size:15px;font-weight:600;margin-bottom:6px;">No orders found</p><p style="font-size:13px;">Place your first order to see it here</p></div>`;
+    return;
+  }
+  list.innerHTML=filtered.map(order=>renderOrderCard(order)).join('');
+
+  // Attach star rating events
+  document.querySelectorAll('.star-rating').forEach(sr=>{
+    sr.querySelectorAll('.star').forEach((star,idx)=>{
+      star.onclick=()=>rateOrder(sr.dataset.orderId,idx+1);
+      star.onmouseenter=()=>sr.querySelectorAll('.star').forEach((s,i)=>s.style.color=i<=idx?'var(--color-accent)':'var(--color-border)');
+      star.onmouseleave=()=>sr.querySelectorAll('.star').forEach(s=>s.style.color='');
+    });
+  });
+}
+
+function renderOrderCard(order){
+  const date=new Date(order.createdAt);
+  const statusClass=order.status.replace('-','');
+  const trackerHtml=order.status!=='cancelled'&&order.status!=='refunded'?renderTracker(order.status):'';
+  const items=(order.items||[]).slice(0,3);
+  const hasMore=(order.items||[]).length>3;
+  const itemsHtml=items.map(item=>{
+    const emo=EMOJIS[item.menuItem]||'🍽';
+    return`<div class="order-item"><div class="oi-emo">${emo}</div><div class="oi-name">${escH(item.name)}</div><div class="oi-sub">×${item.quantity}</div><div class="oi-price">KES ${item.subtotal.toLocaleString()}</div></div>`;
+  }).join('')+(hasMore?`<div style="font-size:12px;color:var(--color-text-muted);padding:6px 0;">+${order.items.length-3} more items</div>`:'');
+
+  const ratingHtml=order.status==='delivered'&&!order.rating?.score
+    ?`<div style="margin-top:12px;"><p style="font-size:12px;color:var(--color-text-muted);margin-bottom:6px;">How was your order?</p><div class="star-rating" data-order-id="${order._id}">${'<span class="star">★</span>'.repeat(5)}</div></div>`:'';
+
+  return`
+  <div class="order-card" id="order-${order._id}">
+    <div class="order-header">
+      <div>
+        <div class="order-num">${escH(order.orderNumber)}</div>
+        <div class="order-date">${date.toLocaleDateString('en-KE',{dateStyle:'medium'})} · ${date.toLocaleTimeString('en-KE',{timeStyle:'short'})}</div>
+      </div>
+      <span class="status-pill status-${statusClass}">${order.status.replace('-',' ')}</span>
+    </div>
+    ${trackerHtml}
+    <div class="order-items">${itemsHtml}</div>
+    ${ratingHtml}
+    <div class="order-footer">
+      <div>
+        <div class="total-text">KES ${(order.total||0).toLocaleString()}</div>
+        ${order.loyaltyPointsEarned?`<div style="font-size:12px;color:var(--color-primary);">+${order.loyaltyPointsEarned} Pwani Points earned</div>`:''}
+      </div>
+      <div style="display:flex;gap:8px;">
+        ${order.status==='delivered'?`<button class="btn-sm" onclick="reorder('${order._id}')">Reorder</button>`:''}
+        ${['pending','confirmed'].includes(order.status)?`<button class="btn-sm" style="border-color:var(--color-error,#B83232);color:var(--color-error,#B83232);" onclick="cancelOrder('${order._id}')">Cancel</button>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderTracker(currentStatus){
+  const currentIdx=TRACKER_STEPS.findIndex(s=>s.key===currentStatus);
+  const steps=TRACKER_STEPS.map((step,i)=>{
+    const isDone=i<currentIdx;
+    const isActive=i===currentIdx;
+    const dot=`<div class="tracker-dot ${isDone?'done':isActive?'active':''}">${step.icon}</div>`;
+    const line=i<TRACKER_STEPS.length-1?`<div class="tracker-line ${isDone?'done':''}"></div>`:'';
+    return`<div class="tracker-step">${dot}${line}<div class="tracker-label">${step.label}</div></div>`;
+  }).join('');
+  return`<div class="tracker">${steps}</div>`;
+}
+
+async function rateOrder(orderId,score){
+  const stars=document.querySelector(`[data-order-id="${orderId}"]`);
+  if(stars){
+    stars.querySelectorAll('.star').forEach((s,i)=>s.textContent=i<score?'★':'☆');
+    stars.style.pointerEvents='none';
+  }
+  try{
+    await fetch(`/api/v1/orders/${orderId}/rate`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
+      body:JSON.stringify({score,comment:''}),
+    });
+    const o=orders.find(x=>x._id===orderId);
+    if(o)o.rating={score};
+  }catch{}
+}
+
+function reorder(orderId){
+  const order=orders.find(o=>o._id===orderId);
+  if(!order)return;
+  const cart=JSON.parse(localStorage.getItem('sd_cart')||'[]');
+  order.items.forEach(item=>{
+    const ex=cart.find(c=>c.id===item.menuItem);
+    if(ex)ex.qty+=item.quantity;
+    else cart.push({id:item.menuItem,name:item.name,price:Math.round(item.subtotal/item.quantity),emoji:EMOJIS[item.menuItem]||'🍽',qty:item.quantity});
+  });
+  localStorage.setItem('sd_cart',JSON.stringify(cart));
+  window.location='/checkout.html';
+}
+
+async function cancelOrder(orderId){
+  if(!confirm('Cancel this order?'))return;
+  try{
+    await fetch(`/api/v1/orders/${orderId}/status`,{
+      method:'PATCH',
+      headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
+      body:JSON.stringify({status:'cancelled',note:'Cancelled by customer'}),
+    });
+    const o=orders.find(x=>x._id===orderId);
+    if(o)o.status='cancelled';
+    renderOrders();
+  }catch{alert('Could not cancel — contact support');}
+}
+
+// Tabs
+document.getElementById('tabs').addEventListener('click',e=>{
+  const tab=e.target.closest('.tab');
+  if(!tab)return;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  currentFilter=tab.dataset.status;
+  renderOrders();
+});
+
+function escH(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+init();
+
+// Auto-refresh active orders every 30s
+setInterval(()=>{if(user&&token&&orders.some(o=>['pending','confirmed','preparing','ready','out-for-delivery'].includes(o.status)))loadOrders();},30000);
+</script>
+</body>
+</html>

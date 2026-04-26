@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="modern-coastal">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>My Profile — Swahili Dishes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/theme.css"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--color-bg);color:var(--color-text-primary);font-family:var(--font-body);}
+    .nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:var(--nav-blur);border-bottom:1px solid var(--color-border);height:64px;display:flex;align-items:center;padding:0 40px;justify-content:space-between;}
+    .nav-logo{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--color-primary);text-decoration:none;}
+    .main{max-width:1000px;margin:0 auto;padding:48px 24px;display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start;}
+    @media(max-width:800px){.main{grid-template-columns:1fr;}}
+    /* Profile sidebar */
+    .profile-card{background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:20px;padding:28px;text-align:center;position:sticky;top:80px;}
+    .avatar-wrap{position:relative;display:inline-block;margin-bottom:16px;}
+    .avatar{width:80px;height:80px;border-radius:50%;background:var(--btn-primary-bg);color:var(--btn-primary-text);font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);margin:0 auto;}
+    .avatar-edit{position:absolute;bottom:0;right:0;width:24px;height:24px;border-radius:50%;background:var(--color-primary);color:#fff;border:2px solid var(--color-bg-surface);display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;}
+    .profile-name{font-family:var(--font-display);font-size:22px;font-weight:700;margin-bottom:4px;}
+    .profile-email{font-size:13px;color:var(--color-text-muted);margin-bottom:20px;}
+    .tier-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;background:var(--badge-bg);color:var(--badge-text);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:20px;}
+    .profile-stat{padding:12px 0;border-top:1px solid var(--color-border);display:flex;justify-content:space-between;font-size:13px;}
+    .profile-stat-val{font-weight:700;color:var(--color-primary);}
+    .profile-nav{margin-top:16px;display:flex;flex-direction:column;gap:4px;}
+    .profile-nav-item{padding:10px 12px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;color:var(--color-text-secondary);transition:all 150ms;text-align:left;display:flex;align-items:center;gap:8px;}
+    .profile-nav-item:hover,.profile-nav-item.active{background:color-mix(in srgb,var(--color-primary) 10%,transparent);color:var(--color-primary);}
+    /* Content cards */
+    .content-card{background:var(--color-bg-surface);border:1px solid var(--color-border);border-radius:20px;padding:28px;margin-bottom:20px;}
+    .card-title{font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:20px;}
+    .view{display:none;}.view.active{display:block;}
+    /* Form */
+    .form-group{margin-bottom:16px;}
+    .form-label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:var(--color-text-secondary);}
+    .form-input,.form-select{width:100%;padding:11px 14px;border:1.5px solid var(--color-border);border-radius:10px;background:var(--color-bg);color:var(--color-text-primary);font-family:var(--font-body);font-size:13px;outline:none;transition:border-color 150ms;}
+    .form-input:focus,.form-select:focus{border-color:var(--color-primary);}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    /* Points progress */
+    .points-bar-wrap{margin:16px 0;}
+    .points-bar-track{height:8px;background:var(--color-bg-muted);border-radius:999px;overflow:hidden;}
+    .points-bar-fill{height:100%;background:linear-gradient(90deg,var(--color-primary),var(--color-secondary));border-radius:999px;transition:width 600ms cubic-bezier(0.4,0,0.2,1);}
+    .tier-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--color-text-muted);margin-top:4px;}
+    /* Address */
+    .address-card{background:var(--color-bg-subtle);border:1px solid var(--color-border);border-radius:14px;padding:16px;margin-bottom:12px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;transition:all 200ms;}
+    .address-card:hover{border-color:var(--color-primary);}
+    .address-card.default{border-color:var(--color-primary);background:color-mix(in srgb,var(--color-primary) 5%,var(--color-bg-subtle));}
+    /* Theme grid */
+    .theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;}
+    .theme-option{border:2px solid var(--color-border);border-radius:14px;padding:14px;text-align:center;cursor:pointer;transition:all 200ms;}
+    .theme-option:hover,.theme-option.selected{border-color:var(--color-primary);background:color-mix(in srgb,var(--color-primary) 6%,var(--color-bg));}
+    .theme-swatch{width:40px;height:40px;border-radius:50%;margin:0 auto 8px;border:3px solid rgba(255,255,255,.5);box-shadow:0 2px 8px rgba(0,0,0,.15);}
+    .theme-name{font-size:11px;font-weight:600;color:var(--color-text-secondary);}
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:11px 22px;border-radius:10px;font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:all 200ms;}
+    .btn-primary{background:var(--btn-primary-bg);color:var(--btn-primary-text);}
+    .btn-primary:hover{background:var(--btn-primary-hover);}
+    .btn-outline{background:transparent;color:var(--color-primary);border:1.5px solid var(--color-primary);}
+    .btn-danger{background:transparent;color:#B71C1C;border:1.5px solid #B71C1C;font-size:12px;padding:8px 14px;}
+    .btn-sm{padding:7px 14px;font-size:12px;border-radius:8px;}
+    /* History list */
+    .history-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--color-border);font-size:13px;}
+    .history-item:last-child{border-bottom:none;}
+    .history-pts{font-weight:700;color:var(--color-primary);margin-left:auto;white-space:nowrap;}
+    .history-neg{color:var(--color-error,#B83232);}
+    /* Verify badge */
+    .verify-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 10px;border-radius:999px;}
+    .verified{background:rgba(46,125,82,.12);color:#1B5E20;}
+    .unverified{background:rgba(183,28,28,.12);color:#B71C1C;}
+    /* Toast */
+    .toast{position:fixed;bottom:24px;right:24px;background:var(--color-text-primary);color:var(--color-bg);padding:12px 18px;border-radius:12px;font-size:13px;font-weight:500;box-shadow:0 8px 28px rgba(0,0,0,.2);z-index:9999;transform:translateY(80px);transition:transform 350ms cubic-bezier(0.34,1.56,0.64,1);}
+    .toast.show{transform:translateY(0);}
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <a href="/" class="nav-logo">🌊 Swahili Dishes</a>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <a href="/orders.html" style="font-size:13px;color:var(--color-primary);text-decoration:none;font-weight:500;">My Orders</a>
+    <a href="/menu.html" class="btn btn-primary btn-sm">Order Food</a>
+  </div>
+</nav>
+
+<div class="main">
+  <!-- LEFT: Profile card + nav -->
+  <div>
+    <div class="profile-card">
+      <div class="avatar-wrap">
+        <div class="avatar" id="avatarInitials">AM</div>
+        <div class="avatar-edit" title="Change photo">✏️</div>
+      </div>
+      <div class="profile-name" id="profileName">Amina Mwangi</div>
+      <div class="profile-email" id="profileEmail">amina@example.com
+        <span class="verify-badge verified" id="verifyBadge">✓ Verified</span>
+      </div>
+      <div class="tier-badge" id="tierBadge">🦞 Sultan Tier</div>
+      <div class="profile-stat"><span>Pwani Points</span><span class="profile-stat-val" id="profilePoints">0</span></div>
+      <div class="profile-stat"><span>Total Earned</span><span class="profile-stat-val" id="profileEarned">0</span></div>
+      <div class="profile-stat"><span>Orders</span><span class="profile-stat-val" id="profileOrders">—</span></div>
+      <div class="profile-stat"><span>Member Since</span><span class="profile-stat-val" id="profileSince">—</span></div>
+      <nav class="profile-nav">
+        <div class="profile-nav-item active" onclick="showSection('loyalty')">👑 Loyalty & Points</div>
+        <div class="profile-nav-item" onclick="showSection('details')">👤 Profile Details</div>
+        <div class="profile-nav-item" onclick="showSection('addresses')">📍 Addresses</div>
+        <div class="profile-nav-item" onclick="showSection('preferences')">⚙️ Preferences</div>
+        <div class="profile-nav-item" onclick="showSection('security')">🔐 Security</div>
+      </nav>
+      <div style="margin-top:16px;">
+        <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="logout()">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Content views -->
+  <div>
+
+    <!-- LOYALTY -->
+    <div class="view active" id="section-loyalty">
+      <div class="content-card">
+        <div class="card-title">👑 Your Loyalty Status</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:24px;">
+          <div style="background:var(--color-bg-subtle);border-radius:14px;padding:16px;text-align:center;">
+            <div style="font-size:28px;margin-bottom:6px;">🐚</div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--color-text-muted);">Shell</div>
+            <div style="font-size:12px;color:var(--color-text-muted);">0–499 pts</div>
+          </div>
+          <div style="background:color-mix(in srgb,var(--color-secondary) 12%,var(--color-bg));border:2px solid var(--color-secondary,#2A7D6F);border-radius:14px;padding:16px;text-align:center;">
+            <div style="font-size:28px;margin-bottom:6px;">🦀</div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--color-secondary,#2A7D6F);">Coral</div>
+            <div style="font-size:12px;color:var(--color-text-muted);">500–1999 pts</div>
+          </div>
+          <div style="background:color-mix(in srgb,var(--color-primary) 10%,var(--color-bg));border:2px solid var(--color-primary);border-radius:14px;padding:16px;text-align:center;">
+            <div style="font-size:28px;margin-bottom:6px;">🦞</div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--color-primary);">Sultan</div>
+            <div style="font-size:12px;color:var(--color-text-muted);">2000+ pts</div>
+          </div>
+        </div>
+        <div style="font-size:14px;margin-bottom:8px;">Progress to next tier</div>
+        <div class="points-bar-wrap">
+          <div class="points-bar-track"><div class="points-bar-fill" id="pointsBarFill" style="width:0%;"></div></div>
+          <div class="tier-labels"><span>🐚 Shell</span><span>🦀 Coral (500)</span><span>🦞 Sultan (2000)</span></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:20px;padding-top:20px;border-top:1px solid var(--color-border);">
+          <div><div style="font-size:28px;font-weight:700;font-family:var(--font-display);color:var(--color-primary);" id="loyaltyBalance">0</div><div style="font-size:12px;color:var(--color-text-muted);">Current Balance</div></div>
+          <div style="text-align:right;"><div style="font-size:14px;font-weight:600;color:var(--color-text-primary);">Worth <span id="pointsKes">KES 0</span></div><div style="font-size:12px;color:var(--color-text-muted);">in order discounts</div></div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="card-title">Your Referral Code</div>
+        <div style="background:var(--color-bg-subtle);border-radius:14px;padding:20px;text-align:center;margin-bottom:16px;">
+          <div style="font-family:var(--font-display);font-size:32px;font-weight:700;letter-spacing:4px;color:var(--color-primary);" id="referralCode">——</div>
+          <div style="font-size:13px;color:var(--color-text-muted);margin-top:6px;">Share this code. You earn 50 pts when a friend places their first order.</div>
+        </div>
+        <button class="btn btn-outline" onclick="copyReferral()">📋 Copy Code</button>
+      </div>
+
+      <div class="content-card">
+        <div class="card-title">Points History</div>
+        <div id="pointsHistory">
+          <div class="history-item"><span>🛒</span><div><div style="font-weight:600;">Coconut Prawn Curry order</div><div style="font-size:11px;color:var(--color-text-muted);">SD-260425-00001</div></div><span class="history-pts">+85 pts</span></div>
+          <div class="history-item"><span>🎁</span><div><div style="font-weight:600;">Referral bonus — James K.</div></div><span class="history-pts">+50 pts</span></div>
+          <div class="history-item"><span>🛒</span><div><div style="font-weight:600;">Nyama Choma Plate order</div><div style="font-size:11px;color:var(--color-text-muted);">SD-260420-00089</div></div><span class="history-pts">+95 pts</span></div>
+          <div class="history-item"><span>💸</span><div><div style="font-weight:600;">Points redeemed on order</div><div style="font-size:11px;color:var(--color-text-muted);">SD-260415-00067</div></div><span class="history-pts history-neg">-200 pts</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE DETAILS -->
+    <div class="view" id="section-details">
+      <div class="content-card">
+        <div class="card-title">Profile Details</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name</label><input class="form-input" id="editFirst" placeholder="First name"/></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" id="editLast" placeholder="Last name"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="editEmail" type="email" disabled style="opacity:.6;cursor:not-allowed;"/><p style="font-size:11px;color:var(--color-text-muted);margin-top:3px;">Email cannot be changed. Contact support.</p></div>
+        <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="editPhone" type="tel" placeholder="+254 7XX XXX XXX"/></div>
+        <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+      </div>
+    </div>
+
+    <!-- ADDRESSES -->
+    <div class="view" id="section-addresses">
+      <div class="content-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <div class="card-title" style="margin-bottom:0;">Saved Addresses</div>
+          <button class="btn btn-outline btn-sm" onclick="showAddAddressForm()">+ Add Address</button>
+        </div>
+        <div id="addressList"></div>
+        <div id="addAddressForm" style="display:none;margin-top:16px;background:var(--color-bg-subtle);border-radius:14px;padding:20px;">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Street / Building</label><input class="form-input" id="addr-street" placeholder="Valley Arcade, Gitanga Rd"/></div>
+            <div class="form-group"><label class="form-label">Area / Estate</label><input class="form-input" id="addr-area" placeholder="Lavington"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Label (optional)</label><input class="form-input" id="addr-label" placeholder="Home, Work…"/></div>
+            <div class="form-group"><label class="form-label">Instructions</label><input class="form-input" id="addr-instr" placeholder="Gate code, floor…"/></div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-bottom:12px;"><input type="checkbox" id="addr-default"/> Set as default</label>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary btn-sm" onclick="saveAddress()">Save Address</button>
+            <button class="btn btn-outline btn-sm" onclick="hideAddressForm()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREFERENCES -->
+    <div class="view" id="section-preferences">
+      <div class="content-card">
+        <div class="card-title">App Theme</div>
+        <div class="theme-grid" id="themeGrid">
+          <div class="theme-option selected" data-theme="modern-coastal" onclick="selectTheme(this)"><div class="theme-swatch" style="background:linear-gradient(135deg,#C1634F,#2A7D6F);"></div><div class="theme-name">Modern Coastal</div></div>
+          <div class="theme-option" data-theme="swahili-sands" onclick="selectTheme(this)"><div class="theme-swatch" style="background:linear-gradient(135deg,#D4952A,#8B5A3C);"></div><div class="theme-name">Swahili Sands</div></div>
+          <div class="theme-option" data-theme="sultans-feast" onclick="selectTheme(this)"><div class="theme-swatch" style="background:linear-gradient(135deg,#9B2040,#C89A28);"></div><div class="theme-name">Sultan's Feast</div></div>
+          <div class="theme-option" data-theme="midnight-munch" onclick="selectTheme(this)"><div class="theme-swatch" style="background:linear-gradient(135deg,#00D4B8,#FF5A3D);"></div><div class="theme-name">Midnight Munch</div></div>
+          <div class="theme-option" data-theme="spice-route" onclick="selectTheme(this)"><div class="theme-swatch" style="background:linear-gradient(135deg,#2D7A4F,#E87B2A);"></div><div class="theme-name">Spice Route</div></div>
+        </div>
+      </div>
+      <div class="content-card">
+        <div class="card-title">Dietary Preferences</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" id="pref-halal"/> Halal only</label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" id="pref-veg"/> Vegetarian</label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" id="pref-vegan"/> Vegan</label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" id="pref-gf"/> Gluten-Free</label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" id="pref-nut"/> Nut-Free</label>
+        </div>
+        <div class="form-group"><label class="form-label">Preferred Spice Level</label>
+          <select class="form-select" id="pref-spice"><option value="mild">Mild</option><option value="medium">Medium</option><option value="hot">Hot</option><option value="extra-hot">Extra Hot</option></select>
+        </div>
+        <div style="margin-top:16px;">
+          <div style="font-size:13px;font-weight:600;margin-bottom:10px;">Notifications</div>
+          <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--color-border);">Email order updates<input type="checkbox" id="notif-email" checked/></label>
+          <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:8px 0;">Push notifications<input type="checkbox" id="notif-push" checked/></label>
+        </div>
+        <button class="btn btn-primary" style="margin-top:16px;" onclick="savePreferences()">Save Preferences</button>
+      </div>
+    </div>
+
+    <!-- SECURITY -->
+    <div class="view" id="section-security">
+      <div class="content-card">
+        <div class="card-title">Change Password</div>
+        <div class="form-group"><label class="form-label">Current Password</label><input class="form-input" type="password" id="secCurrent" placeholder="••••••••"/></div>
+        <div class="form-group"><label class="form-label">New Password</label><input class="form-input" type="password" id="secNew" placeholder="Min 8 chars, upper+lower+symbol"/></div>
+        <div class="form-group"><label class="form-label">Confirm New Password</label><input class="form-input" type="password" id="secConfirm" placeholder="Repeat new password"/></div>
+        <div id="secError" style="font-size:12px;color:var(--color-error,#B83232);margin-bottom:10px;display:none;"></div>
+        <button class="btn btn-primary" onclick="changePassword()">Update Password</button>
+      </div>
+      <div class="content-card">
+        <div class="card-title">Account Security</div>
+        <div style="background:var(--color-bg-subtle);border-radius:12px;padding:16px;font-size:13px;color:var(--color-text-secondary);margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>Last login</span><strong id="lastLogin">—</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>Email verified</span><strong id="emailVerified">—</strong></div>
+        </div>
+        <p style="font-size:13px;color:var(--color-text-muted);">Two-factor authentication coming soon. You'll be notified when it's available.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const user = JSON.parse(localStorage.getItem('sd_user') || 'null');
+const token = localStorage.getItem('sd_token');
+let savedAddresses = JSON.parse(localStorage.getItem('sd_addresses') || '[]');
+
+if (!user) { window.location = '/'; }
+
+function init() {
+  const initials = ((user?.firstName||'?')[0] + (user?.lastName||'?')[0]).toUpperCase();
+  document.getElementById('avatarInitials').textContent = initials;
+  document.getElementById('profileName').textContent = `${user?.firstName||''} ${user?.lastName||''}`;
+  document.getElementById('profileEmail').innerHTML = `${user?.email||''} <span class="verify-badge ${user?.isEmailVerified?'verified':'unverified'}">${user?.isEmailVerified?'✓ Verified':'✗ Unverified'}</span>`;
+  document.getElementById('profileSince').textContent = user?.createdAt ? new Date(user.createdAt).toLocaleDateString('en-KE',{dateStyle:'medium'}) : '—';
+
+  // Pre-fill forms
+  document.getElementById('editFirst').value = user?.firstName || '';
+  document.getElementById('editLast').value = user?.lastName || '';
+  document.getElementById('editEmail').value = user?.email || '';
+  document.getElementById('editPhone').value = user?.phone || '';
+
+  // Theme
+  const theme = localStorage.getItem('sd_theme') || 'modern-coastal';
+  document.querySelectorAll('.theme-option').forEach(o => o.classList.toggle('selected', o.dataset.theme === theme));
+
+  loadLoyalty();
+  renderAddresses();
+}
+
+async function loadLoyalty() {
+  let loyalty = user?.loyalty || { tier: 'shell', points: 0, totalEarned: 0, referralCode: '——' };
+  try {
+    const r = await fetch('/api/v1/users/me/loyalty', { headers: { Authorization: `Bearer ${token}` } });
+    if (r.ok) { const { data } = await r.json(); loyalty = data.loyalty; }
+  } catch {}
+
+  const TIER_EMOJIS = { shell: '🐚', coral: '🦀', sultan: '🦞' };
+  document.getElementById('tierBadge').textContent = `${TIER_EMOJIS[loyalty.tier] || '🐚'} ${loyalty.tier.charAt(0).toUpperCase() + loyalty.tier.slice(1)} Tier`;
+  document.getElementById('profilePoints').textContent = (loyalty.points || 0).toLocaleString();
+  document.getElementById('profileEarned').textContent = (loyalty.totalEarned || 0).toLocaleString();
+  document.getElementById('loyaltyBalance').textContent = (loyalty.points || 0).toLocaleString();
+  document.getElementById('pointsKes').textContent = `KES ${((loyalty.points || 0) * 0.5).toFixed(0)}`;
+  document.getElementById('referralCode').textContent = loyalty.referralCode || '——';
+  // Progress bar: 0-2000
+  const pct = Math.min(100, ((loyalty.totalEarned || 0) / 2000) * 100);
+  document.getElementById('pointsBarFill').style.width = pct + '%';
+
+  // Security
+  document.getElementById('lastLogin').textContent = user?.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString('en-KE') : '—';
+  document.getElementById('emailVerified').textContent = user?.isEmailVerified ? '✓ Yes' : '✗ No';
+}
+
+function showSection(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.profile-nav-item').forEach(i => i.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  document.querySelectorAll('.profile-nav-item').forEach(i => { if (i.textContent.toLowerCase().includes(id.slice(0, 4))) i.classList.add('active'); });
+}
+
+async function saveProfile() {
+  const body = {
+    firstName: document.getElementById('editFirst').value.trim(),
+    lastName: document.getElementById('editLast').value.trim(),
+    phone: document.getElementById('editPhone').value.trim(),
+  };
+  try {
+    const r = await fetch('/api/v1/users/me/profile', { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(body) });
+    const d = await r.json();
+    if (d.success) {
+      Object.assign(user, body);
+      localStorage.setItem('sd_user', JSON.stringify(user));
+      document.getElementById('profileName').textContent = `${body.firstName} ${body.lastName}`;
+      showToast('Profile updated!');
+    } else throw new Error(d.message);
+  } catch(e) {
+    // Demo mode
+    Object.assign(user, body);
+    localStorage.setItem('sd_user', JSON.stringify(user));
+    showToast('Profile updated (demo)');
+  }
+}
+
+async function changePassword() {
+  const current = document.getElementById('secCurrent').value;
+  const newPwd = document.getElementById('secNew').value;
+  const confirm = document.getElementById('secConfirm').value;
+  const errEl = document.getElementById('secError');
+  errEl.style.display = 'none';
+  if (newPwd !== confirm) { errEl.textContent = 'Passwords do not match'; errEl.style.display = 'block'; return; }
+  if (newPwd.length < 8) { errEl.textContent = 'Password must be at least 8 characters'; errEl.style.display = 'block'; return; }
+  try {
+    const r = await fetch('/api/v1/auth/change-password', { method:'PATCH', headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`}, body:JSON.stringify({currentPassword:current,newPassword:newPwd,confirmPassword:confirm}) });
+    const d = await r.json();
+    if (d.success) { showToast('Password changed. Please log in again.'); setTimeout(logout, 2000); }
+    else throw new Error(d.message);
+  } catch(e) { errEl.textContent = e.message || 'Failed to change password'; errEl.style.display = 'block'; }
+}
+
+function renderAddresses() {
+  const container = document.getElementById('addressList');
+  const demo = savedAddresses.length ? savedAddresses : [
+    { _id: 'a1', label: 'Home', street: 'Valley Arcade', area: 'Lavington', city: 'Nairobi', isDefault: true },
+    { _id: 'a2', label: 'Work', street: 'Delta Corner Tower', area: 'Westlands', city: 'Nairobi', isDefault: false },
+  ];
+  container.innerHTML = demo.map(a => `
+    <div class="address-card ${a.isDefault?'default':''}">
+      <div>
+        ${a.label ? `<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--color-primary);margin-bottom:4px;">${escH(a.label)} ${a.isDefault?'· Default':''}</div>` : ''}
+        <div style="font-size:14px;font-weight:600;">${escH(a.street)}</div>
+        <div style="font-size:13px;color:var(--color-text-muted);">${escH(a.area)}, ${escH(a.city)}</div>
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="removeAddress('${a._id}')">Remove</button>
+    </div>`).join('') || '<p style="font-size:13px;color:var(--color-text-muted);">No saved addresses yet.</p>';
+}
+
+function showAddAddressForm() { document.getElementById('addAddressForm').style.display = 'block'; }
+function hideAddressForm() { document.getElementById('addAddressForm').style.display = 'none'; }
+
+async function saveAddress() {
+  const addr = {
+    _id: 'a' + Date.now(),
+    label: document.getElementById('addr-label').value.trim(),
+    street: document.getElementById('addr-street').value.trim(),
+    area: document.getElementById('addr-area').value.trim(),
+    city: 'Nairobi',
+    instructions: document.getElementById('addr-instr').value.trim(),
+    isDefault: document.getElementById('addr-default').checked,
+  };
+  if (!addr.street || !addr.area) { showToast('Street and area are required'); return; }
+  try {
+    await fetch('/api/v1/users/me/addresses', { method:'POST', headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`}, body:JSON.stringify(addr) });
+  } catch {}
+  savedAddresses.unshift(addr);
+  localStorage.setItem('sd_addresses', JSON.stringify(savedAddresses));
+  renderAddresses();
+  hideAddressForm();
+  showToast('Address saved!');
+}
+
+async function removeAddress(id) {
+  try { await fetch(`/api/v1/users/me/addresses/${id}`, { method:'DELETE', headers:{Authorization:`Bearer ${token}`} }); } catch {}
+  savedAddresses = savedAddresses.filter(a => a._id !== id);
+  localStorage.setItem('sd_addresses', JSON.stringify(savedAddresses));
+  renderAddresses();
+  showToast('Address removed');
+}
+
+function selectTheme(el) {
+  document.querySelectorAll('.theme-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const theme = el.dataset.theme;
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('sd_theme', theme);
+  showToast('Theme applied!');
+}
+
+async function savePreferences() {
+  const prefs = {
+    spiceLevel: document.getElementById('pref-spice').value,
+    dietaryRestrictions: ['halal','vegetarian','vegan','gluten-free','nut-free'].filter((_,i) =>
+      [document.getElementById('pref-halal'),document.getElementById('pref-veg'),document.getElementById('pref-vegan'),document.getElementById('pref-gf'),document.getElementById('pref-nut')][i].checked
+    ),
+  };
+  try { await fetch('/api/v1/users/me/profile', { method:'PATCH', headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`}, body:JSON.stringify({preferences:prefs}) }); }
+  catch {}
+  showToast('Preferences saved!');
+}
+
+function copyReferral() {
+  const code = document.getElementById('referralCode').textContent;
+  navigator.clipboard.writeText(code).then(() => showToast('Referral code copied!')).catch(() => showToast('Code: ' + code));
+}
+
+function logout() { localStorage.clear(); window.location = '/'; }
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function escH(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+init();
+</script>
+</body>
+</html>
